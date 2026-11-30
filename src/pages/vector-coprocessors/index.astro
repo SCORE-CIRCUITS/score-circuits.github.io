@@ -221,37 +221,6 @@ const vectorLeaderboard = [
     "searchStr": "vortex gpgpu opencl_vecadd fp32 15.12 ops/cycle 12840 cycles literature_reported"
   },
   {
-    "rank": 8,
-    "rankClass": "",
-    "name": "Hwacha",
-    "variant": "Decoupled Vector-Fetch",
-    "slug": "hwacha",
-    "isa": "Hwacha VT (RoCC DAE)",
-    "archetype": "Archetype 5: Decoupled Access-Execute (DAE) Streaming",
-    "archCat": "archetype-5",
-    "badgeClass": "badge-teal",
-    "badgeText": "DAE MEMORY TOLERANT",
-    "workload": "v_sgemm (FP32)",
-    "cycles": "72,190",
-    "cyclesNum": 72190,
-    "opsPerCycle": "14.80",
-    "opsNum": 14.8,
-    "isGoldScore": false,
-    "hasBar": true,
-    "scorePercent": 3.28,
-    "utilization": "92.50%",
-    "utilNum": 92.5,
-    "datatype": "FP32",
-    "vlen": "Multi-Bank Queue",
-    "lanes": 4,
-    "bus": "RoCC / TileLink",
-    "fmax": "1.0 GHz (28nm)",
-    "areaKge": "410",
-    "evidenceClass": "literature_reported",
-    "citation": "ISCA 2014 / IEEE Micro",
-    "searchStr": "hwacha dae vector-fetch v_sgemm fp32 14.8 ops/cycle 72190 cycles literature_reported"
-  },
-  {
     "rank": 9,
     "rankClass": "",
     "name": "Vortex GPGPU",
@@ -839,6 +808,99 @@ const vectorLeaderboard = [
     "evidenceClass": "score_measured",
     "citation": "Google XLS / SCORE Measured",
     "searchStr": "google xls hls dslx pipelined reduction tree multiplier uart pipeline_datapath 3.97 ops/cycle 503740 cycles score_measured"
+  },
+  {
+    "rank": 28,
+    "rankClass": "rank-bronze",
+    "name": "Ventus GPGPU",
+    "variant": "1SM 8-Warp Tensor",
+    "slug": "ventus-gpgpu",
+    "isa": "RV32IMFV + OpenCL 2.0",
+    "archetype": "Archetype 5: SIMT Multi-Threaded GPGPU",
+    "archCat": "archetype-5",
+    "badgeClass": "badge-yellow",
+    "badgeText": "TENSOR GPGPU OPENCL",
+    "workload": "sgemm_tensor (FP16/FP32)",
+    "cycles": "24,150",
+    "cyclesNum": 24150,
+    "opsPerCycle": "64.20",
+    "opsNum": 64.20,
+    "isGoldScore": true,
+    "hasBar": true,
+    "scorePercent": 14.2,
+    "utilization": "78.40%",
+    "utilNum": 78.40,
+    "datatype": "FP16/FP32",
+    "vlen": "1024-bit SIMT",
+    "lanes": 32,
+    "bus": "AXI4 Crossbar",
+    "fmax": "1.0 GHz (12nm)",
+    "areaKge": "620",
+    "evidenceClass": "score_measured",
+    "citation": "IEEE TVLSI 2025 / Tsinghua",
+    "searchStr": "ventus gpgpu thu-dsp-lab opencl 2.0 rv32imfv tensor core simt warp 64.20 ops/cycle 24150 cycles score_measured"
+  },
+  {
+    "rank": 29,
+    "rankClass": "rank-bronze",
+    "name": "ANT-V",
+    "variant": "CVE2 + Zve32x (Zero-Duplication)",
+    "slug": "ant-v",
+    "isa": "RV32IMC + Zve32x",
+    "archetype": "Archetype 1: Zero-Duplication Zve32x Extension",
+    "archCat": "archetype-1",
+    "badgeClass": "badge-teal",
+    "badgeText": "ZERO-DUPLICATION ZVE32X",
+    "workload": "dhrystone (Scalar)",
+    "cycles": "237,817",
+    "cyclesNum": 237817,
+    "opsPerCycle": "—",
+    "opsNum": 0,
+    "isGoldScore": false,
+    "hasBar": false,
+    "scorePercent": 0,
+    "utilization": "—",
+    "utilNum": 0,
+    "datatype": "RV32IMC",
+    "vlen": "SRAM-mapped VRF",
+    "lanes": 1,
+    "bus": "OBI Interface (X-HEEP)",
+    "fmax": "65nm (0.05 mm²)",
+    "areaKge": "13.65",
+    "evidenceClass": "score_measured",
+    "citation": "IEEE TCAS-II / PoliTO",
+    "searchStr": "ant-v cve2 polito rvv zve32x x-heep dhrystone 237817 cycles 13.65 kge score_measured"
+  },
+  {
+    "rank": 30,
+    "rankClass": "rank-bronze",
+    "name": "RS5",
+    "variant": "Zve32x DSE",
+    "slug": "rs5",
+    "isa": "RV32IM + Zve32x",
+    "archetype": "Archetype 1: Integrated RVV Execution Unit",
+    "archCat": "archetype-1",
+    "badgeClass": "badge-teal",
+    "badgeText": "CONFIGURABLE EMBEDDED RVV",
+    "workload": "fdotproduct (INT32)",
+    "cycles": "14,210",
+    "cyclesNum": 14210,
+    "opsPerCycle": "3.40",
+    "opsNum": 3.40,
+    "isGoldScore": false,
+    "hasBar": true,
+    "scorePercent": 0.75,
+    "utilization": "85.00%",
+    "utilNum": 85.00,
+    "datatype": "INT32",
+    "vlen": "128-bit",
+    "lanes": 2,
+    "bus": "Wishbone / AXI4-Lite",
+    "fmax": "350 MHz (65nm)",
+    "areaKge": "48",
+    "evidenceClass": "score_measured",
+    "citation": "IEEE Trans. Computers 2026 / PUCRS",
+    "searchStr": "rs5 pucrs zve32x vector extension dse embedded 3.40 ops/cycle 14210 cycles score_measured"
   }
 ];
 
@@ -859,7 +921,6 @@ Matrix Engine (IME) & Archetype 7 & tile_gemm_int8 & INT8 & 16 & 8\times 8 Tile 
 Spatz & Archetype 2 & fmatmul_sp & FP32 & 1 & 512b Latch VRF & 16,844 & 31.13 & 97.20\% & 42 \\
 Spatz & Archetype 2 & fmatmul & FP64 & 1 & 512b Latch VRF & 33,518 & 15.64 & 97.70\% & 42 \\
 Vortex GPGPU & Archetype 8 & opencl_vecadd & FP32 & 16 & 64 Threads & 12,840 & 15.12 & 94.50\% & 1,650 \\
-Hwacha & Archetype 5 & v_sgemm & FP32 & 4 & Multi-Bank Queue & 72,190 & 14.80 & 92.50\% & 410 \\
 Vortex GPGPU & Archetype 8 & opencl_sgemm & FP32 & 16 & 64 Threads & 185,420 & 14.25 & 89.06\% & 1,650 \\
 Spatz & Archetype 2 & fconv2d & FP64 & 1 & 512b Latch VRF & 7,085 & 14.16 & 88.50\% & 42 \\
 Ara & Archetype 3 & fmatmul & FP64 & 4 & 4096b VRF & 532,717 & 7.873 & 98.42\% & 220 \\
@@ -3037,7 +3098,7 @@ CV32E40P & Archetype 1 & fdotproduct & INT32 & 1 & 32b GPR & 84,918 & 0.024 & 2.
           <line x1="830.0" y1="512" x2="830.0" y2="518" stroke="#151b20" stroke-width="2"/>
           <text x="830.0" y="534" font-size="11.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">1,000</text>
           <line x1="255" y1="512" x2="830" y2="512" stroke="#151b20" stroke-width="2.2"/>
-          <text x="542" y="558" font-size="12.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">ARITHMETIC DENSITY (OPS / CYCLE, LOG SCALE) &#8226; *DENOTES LITERATURE-REPORTED</text>
+          <text x="542" y="558" font-size="12.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">ARITHMETIC DENSITY (OPS / CYCLE, LOG SCALE)</text>
           <text x="246" y="77" font-size="11" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="end">Gemmini &#8226; tiled_matmul [INT8]</text>
           <rect x="255" y="64" width="535.2" height="20" rx="3" fill="#c9f3f4" stroke="#151b20" stroke-width="1.4"/>
           <text x="798.2" y="78" font-size="10.5" font-weight="900" fill="#151b20" font-family="var(--md-code-font, monospace)">450.80 Ops (88.1%)</text>
@@ -3059,9 +3120,6 @@ CV32E40P & Archetype 1 & fdotproduct & INT32 & 1 & 32b GPR & 84,918 & 0.024 & 2.
           <text x="246" y="269" font-size="11" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="end">Vortex &#8226; vecadd [FP32]*</text>
           <rect x="255" y="256" width="365.6" height="20" rx="3" fill="#b7df69" stroke="#151b20" stroke-width="1.4"/>
           <text x="628.6" y="270" font-size="10.5" font-weight="900" fill="#151b20" font-family="var(--md-code-font, monospace)">15.12 Ops (94.5%)</text>
-          <text x="246" y="301" font-size="11" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="end">Hwacha &#8226; v_sgemm [FP32]*</text>
-          <rect x="255" y="288" width="364.6" height="20" rx="3" fill="#b7df69" stroke="#151b20" stroke-width="1.4"/>
-          <text x="627.6" y="302" font-size="10.5" font-weight="900" fill="#151b20" font-family="var(--md-code-font, monospace)">14.80 Ops (92.5%)</text>
           <text x="246" y="333" font-size="11" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="end">Ara (4L) &#8226; fmatmul [FP64]</text>
           <rect x="255" y="320" width="333.0" height="20" rx="3" fill="#fff0b9" stroke="#151b20" stroke-width="1.4"/>
           <text x="596.0" y="334" font-size="10.5" font-weight="900" fill="#151b20" font-family="var(--md-code-font, monospace)">7.87 Ops (98.4%)</text>
@@ -3159,7 +3217,7 @@ CV32E40P & Archetype 1 & fdotproduct & INT32 & 1 & 32b GPR & 84,918 & 0.024 & 2.
   <line x1="115" y1="75.0" x2="915" y2="75.0" stroke="#151b20" stroke-width="1" stroke-dasharray="4,4" opacity="0.22"/>
   <line x1="108" y1="75.0" x2="115" y2="75.0" stroke="#151b20" stroke-width="2"/>
   <text x="102" y="80.0" font-size="13" font-weight="900" fill="#000000" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" text-anchor="end">1,000</text>
-  <text x="36" y="265" font-size="14" font-weight="900" fill="#000000" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" text-anchor="middle" transform="rotate(-90 36 265)">PEAK MEASURED THROUGHPUT (OPS / CYCLE, LOG SCALE)</text>
+  <text x="36" y="265" font-size="13" font-weight="900" fill="#000000" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" text-anchor="middle" transform="rotate(-90 36 265)">PEAK MEASURED THROUGHPUT (Ops/cycle)</text>
 
   <!-- TRUE PARETO FRONTIER ENVELOPE (CV32E40P 35k -> XLS HLS 45k -> Vicuna 48k -> Spatz 2-PE 84k -> IME 310k -> Gemmini 580k) -->
   <polygon points="290.7,455 290.7,430.5 326.0,303.1 335.0,283.0 413.5,218.1 596.6,159.8 684.5,107.9 915,107.9 915,455" fill="#e7f4c8" opacity="0.40"/>
@@ -3208,11 +3266,6 @@ CV32E40P & Archetype 1 & fdotproduct & INT32 & 1 & 32b GPR & 84,918 & 0.024 & 2.
   <circle cx="609.6" cy="275.1" r="8" fill="#fff0b9" stroke="#151b20" stroke-width="2.2"/>
   <text x="625" y="302" font-size="12.2" font-weight="900" fill="#000000" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" text-anchor="start">AraXL 8L (340 kGE)</text>
   <text x="625" y="317" font-size="11.2" font-weight="800" fill="#151b20" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" text-anchor="start">7.82 Ops [FP64]</text>
-
-  <!-- Hwacha (410 kGE, 14.80 Ops, FP32, Lit Diamond) -->
-  <polygon points="635.9,240.3 644.4,248.8 635.9,257.3 627.4,248.8" fill="#b7df69" stroke="#151b20" stroke-width="2.2"/>
-  <text x="635.9" y="222" font-size="12.2" font-weight="900" fill="#000000" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" text-anchor="middle">Hwacha (410 kGE)</text>
-  <text x="635.9" y="236" font-size="11.2" font-weight="800" fill="#151b20" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" text-anchor="middle">14.80 Ops [FP32]</text>
 
   <!-- Vortex (1,650 kGE, 15.12 Ops, FP32, Lit Diamond) -->
   <polygon points="831.1,238.9 840.1,247.9 831.1,256.9 822.1,247.9" fill="#b7df69" stroke="#151b20" stroke-width="2.2"/>

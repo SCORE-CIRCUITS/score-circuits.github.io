@@ -421,6 +421,34 @@ const appCoreLeaderboard = [
     areaNum: 170,
     stages: "5 (Multicore)",
     searchStr: "blackparrot black-parrot quad-core coherent mesh rv64gc archetype 3 modular multicore bedrock mesi 2d-mesh 398 mb/s sv39 22nm"
+  },
+  {
+    rank: 16,
+    rankClass: "rank-bronze",
+    name: "NaxRiscv",
+    variant: "2-Wide Out-of-Order Superscalar",
+    slug: "naxriscv",
+    isa: "RV64IMAFDC",
+    archetype: "Archetype 4: Out-of-Order Superscalar",
+    archCat: "archetype-4",
+    badgeClass: "badge-teal",
+    badgeText: "SPINALHDL 64-BIT OOO",
+    memcpyMbs: "512.0 MB/s",
+    memcpyNum: 512.0,
+    isGoldScore: false,
+    hasBar: true,
+    scorePercent: 61,
+    l1: "32 KiB / 32 KiB",
+    mshr: "4 MSHRs (Non-blocking)",
+    mmu: "Sv39",
+    pmp: "16 regions",
+    bus: "TileLink / AXI4",
+    fmax: "1.2 GHz (22nm)",
+    fmaxNum: 1200,
+    areaKge: "210",
+    areaNum: 210,
+    stages: "6-8 (OoO 2-Wide)",
+    searchStr: "naxriscv spinalhdl 2-wide out-of-order superscalar rv64imafdc archetype 4 tilelink axi4 512 mb/s sv39 22nm"
   }
 ];
 
@@ -1446,257 +1474,260 @@ const appCoreDossiers = [
           <h4 class="schematic-title">Universal Baseline RV64GC Application Processor Microarchitecture</h4>
         </div>
         <div class="schematic-svg-wrap">
-          <svg viewBox="0 0 940 530" class="schematic-svg" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="cadGridApp" width="20" height="20" patternUnits="userSpaceOnUse">
-                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(21, 27, 32, 0.08)" stroke-width="0.8"/>
-              </pattern>
-              <marker id="arrowBaseApp" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#151b20"/>
-              </marker>
-            </defs>
+          <svg viewBox="0 0 960 365" class="schematic-svg" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      text { font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; }
+    </style>
+    <pattern id="cadGridApp" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(21, 27, 32, 0.08)" stroke-width="0.8"/>
+    </pattern>
+    <marker id="arrowBaseApp" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#151b20"/>
+    </marker>
+  </defs>
 
-            <!-- CAD Background & Frame -->
-            <rect width="938" height="528" x="1" y="1" rx="10" fill="#fffaf0" stroke="#151b20" stroke-width="2.5"/>
-            <rect width="936" height="526" x="2" y="2" rx="9" fill="url(#cadGridApp)"/>
+  <!-- CAD Background & Frame -->
+  <rect width="958" height="363" x="1" y="1" rx="8" fill="#fffaf0" stroke="#151b20" stroke-width="2.5"/>
+  <rect width="956" height="361" x="2" y="2" rx="7" fill="url(#cadGridApp)"/>
 
-            <!-- Top Title Bar -->
-            <rect x="15" y="12" width="910" height="28" rx="6" fill="#e7f4c8" stroke="#151b20" stroke-width="2"/>
-            <circle cx="30" cy="26" r="4.5" fill="#151b20"/>
-            <text x="45" y="29.5" font-size="10" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" letter-spacing="1">SCORE EDA WORKBENCH &#8226; UNIVERSAL RV64GC APPLICATION CORE &amp; MEMORY HIERARCHY TOPOLOGY</text>
+  <!-- Top Title Bar -->
+  <rect x="14" y="8" width="932" height="24" rx="5" fill="#e7f4c8" stroke="#151b20" stroke-width="1.8"/>
+  <circle cx="26" cy="20" r="4.0" fill="#151b20"/>
+  <text x="38" y="24" font-size="12.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" letter-spacing="0.8">SCORE EDA WORKBENCH &#8226; UNIVERSAL RV64GC APPLICATION CORE &amp; MEMORY HIERARCHY TOPOLOGY</text>
 
-            <!-- ZONE 1: INSTRUCTION FETCH & BRANCH PREDICTION (x=20 to 220) -->
-            <rect x="20" y="48" width="200" height="395" rx="6" fill="#fffaf0" stroke="#151b20" stroke-width="1.8" stroke-dasharray="4 3"/>
-            <rect x="20" y="48" width="200" height="22" rx="5" fill="#fff0b9" stroke="#151b20" stroke-width="1.8"/>
-            <text x="28" y="63" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">ZONE 1: FETCH &amp; PREDICTION</text>
+  <!-- ZONE 1: INSTRUCTION FETCH & BRANCH PREDICTION (x=14 to 226, w=212) -->
+  <rect x="14" y="36" width="212" height="260" rx="6" fill="#fffaf0" stroke="#151b20" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <rect x="14" y="36" width="212" height="20" rx="5" fill="#fff0b9" stroke="#151b20" stroke-width="1.8"/>
+  <text x="22" y="50" font-size="11.0" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">ZONE 1: FETCH &amp; PREDICTION</text>
 
-            <!-- PC MUX -->
-            <rect x="30" y="78" width="75" height="38" rx="4" fill="#fff0b9" stroke="#151b20" stroke-width="1.5"/>
-            <text x="40" y="94" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">PC MUX</text>
-            <text x="38" y="106" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">+4/Br/Trap/PTW</text>
+  <!-- PC MUX & PC REG -->
+  <rect x="22" y="62" width="86" height="30" rx="4" fill="#fff0b9" stroke="#151b20" stroke-width="1.4"/>
+  <text x="32" y="74.5" font-size="10.0" font-weight="900" fill="#000000">PC MUX</text>
+  <text x="30" y="85.5" font-size="8.2" font-weight="900" fill="#000000">+4/Br/Trap/PTW</text>
 
-            <!-- PC Register -->
-            <rect x="120" y="78" width="88" height="38" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.5"/>
-            <text x="128" y="94" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">PC REG [63:0]</text>
-            <text x="128" y="106" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">Virtual Address</text>
+  <rect x="116" y="62" width="102" height="30" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.4"/>
+  <text x="124" y="74.5" font-size="10.0" font-weight="900" fill="#000000">PC REG [63:0]</text>
+  <text x="124" y="85.5" font-size="8.2" font-weight="900" fill="#000000">Virtual Address</text>
 
-            <line x1="105" y1="97" x2="118" y2="97" stroke="#151b20" stroke-width="1.8" marker-end="url(#arrowBaseApp)"/>
+  <line x1="108" y1="77" x2="114" y2="77" stroke="#151b20" stroke-width="1.8" marker-end="url(#arrowBaseApp)"/>
 
-            <!-- ITLB Block -->
-            <rect x="30" y="124" width="180" height="46" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.5"/>
-            <text x="40" y="139" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">INSTRUCTION TLB (ITLB)</text>
-            <text x="40" y="152" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">32-Entry Fully Associative CAM</text>
-            <text x="40" y="163" font-size="6.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">&#8594; 1-Cycle VPN &#8594; Physical PPN</text>
+  <!-- ITLB Block -->
+  <rect x="22" y="98" width="196" height="34" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.4"/>
+  <text x="30" y="110" font-size="9.8" font-weight="900" fill="#000000">INSTRUCTION TLB (ITLB)</text>
+  <text x="30" y="120" font-size="8.2" font-weight="900" fill="#000000">32-Entry Fully Associative CAM</text>
+  <text x="30" y="129" font-size="8.0" font-weight="900" fill="#000000">&#8594; 1-Cycle VPN &#8594; Physical PPN</text>
 
-            <!-- Virtual to Physical Address arrow -->
-            <path d="M 164 116 L 164 122" fill="none" stroke="#151b20" stroke-width="1.8" marker-end="url(#arrowBaseApp)"/>
+  <path d="M 166 92 L 166 96" fill="none" stroke="#151b20" stroke-width="1.8" marker-end="url(#arrowBaseApp)"/>
 
-            <!-- L1-Instruction Cache -->
-            <rect x="30" y="178" width="180" height="52" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.5"/>
-            <text x="40" y="194" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">L1-I CACHE (32 KB, 4-WAY)</text>
-            <text x="40" y="208" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">VIPT &#8226; 64-Byte Cache Lines</text>
-            <text x="40" y="221" font-size="6.8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">&#10003; Hit: 1-Cycle 64-bit Fetch</text>
+  <!-- L1-Instruction Cache -->
+  <rect x="22" y="137" width="196" height="38" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.4"/>
+  <text x="30" y="149.5" font-size="9.8" font-weight="900" fill="#000000">L1-I CACHE (32 KB, 4-WAY)</text>
+  <text x="30" y="160.5" font-size="8.2" font-weight="900" fill="#000000">VIPT &#8226; 64-Byte Cache Lines</text>
+  <text x="30" y="170.5" font-size="8.0" font-weight="900" fill="#000000">Hit: 1-Cycle 64-bit Fetch</text>
 
-            <!-- Branch Predictor Subsystem -->
-            <rect x="30" y="238" width="180" height="74" rx="4" fill="#ffd8ce" stroke="#151b20" stroke-width="1.5"/>
-            <text x="40" y="253" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">BRANCH PREDICTOR</text>
-            <text x="40" y="267" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">&#8226; BTB: 64-512 Target Buffer</text>
-            <text x="40" y="280" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">&#8226; BHT: 2-Level Direction Predictor</text>
-            <text x="40" y="293" font-size="6.8" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">&#8226; RAS: 8-16 Call/Return Stack</text>
-            <text x="40" y="304" font-size="6.8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">&#9888; Mispredict: 3 to 7 cycle flush</text>
+  <!-- Branch Predictor Subsystem -->
+  <rect x="22" y="181" width="196" height="62" rx="4" fill="#ffd8ce" stroke="#151b20" stroke-width="1.4"/>
+  <text x="30" y="193.5" font-size="9.8" font-weight="900" fill="#000000">BRANCH PREDICTOR</text>
+  <text x="30" y="205" font-size="8.2" font-weight="900" fill="#000000">&#8226; BTB: 64-512 Target Buffer</text>
+  <text x="30" y="215" font-size="8.2" font-weight="900" fill="#000000">&#8226; BHT: 2-Level Direction Predictor</text>
+  <text x="30" y="225" font-size="8.0" font-weight="900" fill="#000000">&#8226; RAS: 8-16 Call/Return Stack</text>
+  <text x="30" y="235" font-size="8.0" font-weight="900" fill="#000000">Mispredict: 3 to 7 cycle flush</text>
 
-            <!-- Fetch Queue FIFO -->
-            <rect x="30" y="320" width="180" height="40" rx="4" fill="#ffd8ce" stroke="#151b20" stroke-width="1.5"/>
-            <text x="40" y="336" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">FETCH QUEUE / FIFO</text>
-            <text x="40" y="350" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">8-Entry Decoupled Instruction Stream</text>
+  <!-- Fetch Queue FIFO -->
+  <rect x="22" y="248" width="196" height="40" rx="4" fill="#ffd8ce" stroke="#151b20" stroke-width="1.4"/>
+  <text x="30" y="261" font-size="9.8" font-weight="900" fill="#000000">FETCH QUEUE / FIFO</text>
+  <text x="30" y="272" font-size="8.2" font-weight="900" fill="#000000">8-Entry Decoupled Instruction Stream</text>
+  <text x="30" y="282" font-size="7.8" font-weight="900" fill="#000000">Decouples Fetch from Execution Stages</text>
 
-            <!-- Line from I-Cache to Fetch FIFO -->
-            <path d="M 120 230 L 120 234 L 216 234 L 216 332 L 212 332" fill="none" stroke="#151b20" stroke-width="1.8" marker-end="url(#arrowBaseApp)"/>
+  <!-- Line from I-Cache to Fetch FIFO -->
+  <path d="M 120 175 L 120 178 L 222 178 L 222 258 L 218 258" fill="none" stroke="#151b20" stroke-width="1.6" marker-end="url(#arrowBaseApp)"/>
 
-            <!-- ZONE 2: DECODE, RENAME & 64-BIT EXECUTION (x=235 to 495) -->
-            <rect x="235" y="48" width="260" height="395" rx="6" fill="#fffaf0" stroke="#151b20" stroke-width="1.8" stroke-dasharray="4 3"/>
-            <rect x="235" y="48" width="260" height="22" rx="5" fill="#c9f3f4" stroke="#151b20" stroke-width="1.8"/>
-            <text x="243" y="63" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">ZONE 2: DECODE, RENAME &amp; EXECUTE</text>
+  <!-- ZONE 2: DECODE, RENAME & 64-BIT EXECUTION (x=234 to 506, w=272) -->
+  <rect x="234" y="36" width="272" height="260" rx="6" fill="#fffaf0" stroke="#151b20" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <rect x="234" y="36" width="272" height="20" rx="5" fill="#c9f3f4" stroke="#151b20" stroke-width="1.8"/>
+  <text x="242" y="50" font-size="11.0" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">ZONE 2: DECODE, RENAME &amp; EXECUTE</text>
 
-            <!-- Instruction Decoder & RVC Expander -->
-            <rect x="245" y="78" width="240" height="44" rx="4" fill="#fff0b9" stroke="#151b20" stroke-width="1.5"/>
-            <text x="255" y="93" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">RV64GC DECODER &amp; RVC EXPANDER</text>
-            <text x="255" y="105" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">Decodes 32-bit &amp; expands 16-bit compressed ops</text>
-            <text x="255" y="115" font-size="6.8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">&#8594; Slices rs1, rs2, rd, imm64, funct3, opcode</text>
+  <!-- Instruction Decoder & RVC Expander -->
+  <rect x="242" y="62" width="256" height="32" rx="4" fill="#fff0b9" stroke="#151b20" stroke-width="1.4"/>
+  <text x="250" y="73.5" font-size="9.6" font-weight="900" fill="#000000">RV64GC DECODER &amp; RVC EXPANDER</text>
+  <text x="250" y="83" font-size="8.0" font-weight="900" fill="#000000">Decodes 32-bit &amp; expands 16-bit compressed ops</text>
+  <text x="250" y="91" font-size="7.8" font-weight="900" fill="#000000">&#8594; Slices rs1, rs2, rd, imm64, funct3, opcode</text>
 
-            <!-- Feed from Fetch Queue to Decoder -->
-            <path d="M 210 340 L 225 340 L 225 96 L 243 96" fill="none" stroke="#151b20" stroke-width="1.8" marker-end="url(#arrowBaseApp)"/>
+  <!-- Feed from Fetch Queue to Decoder -->
+  <path d="M 218 268 L 228 268 L 228 78 L 240 78" fill="none" stroke="#151b20" stroke-width="1.6" marker-end="url(#arrowBaseApp)"/>
 
-            <!-- Issue & Dispatch Controller -->
-            <rect x="245" y="130" width="240" height="46" rx="4" fill="#fff0b9" stroke="#151b20" stroke-width="1.5"/>
-            <text x="255" y="145" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">ISSUE &amp; DISPATCH CONTROLLER</text>
-            <text x="255" y="157" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">In-Order: Scoreboard &amp; Hazard Dependency Table</text>
-            <text x="255" y="168" font-size="6.8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">Out-of-Order: RAT Rename + Reorder Buffer (ROB)</text>
+  <!-- Issue & Dispatch Controller -->
+  <rect x="242" y="99" width="256" height="32" rx="4" fill="#fff0b9" stroke="#151b20" stroke-width="1.4"/>
+  <text x="250" y="110.5" font-size="9.6" font-weight="900" fill="#000000">ISSUE &amp; DISPATCH CONTROLLER</text>
+  <text x="250" y="120" font-size="8.0" font-weight="900" fill="#000000">In-Order: Scoreboard &amp; Hazard Dependency Table</text>
+  <text x="250" y="128" font-size="7.8" font-weight="900" fill="#000000">Out-of-Order: RAT Rename + Reorder Buffer (ROB)</text>
 
-            <line x1="365" y1="122" x2="365" y2="128" stroke="#151b20" stroke-width="1.8" marker-end="url(#arrowBaseApp)"/>
+  <line x1="370" y1="94" x2="370" y2="97" stroke="#151b20" stroke-width="1.6" marker-end="url(#arrowBaseApp)"/>
 
-            <!-- 64-Bit Integer Register File -->
-            <rect x="245" y="184" width="110" height="74" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.5"/>
-            <text x="252" y="200" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">64-BIT REGFILE</text>
-            <text x="252" y="213" font-size="6.8" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">32 GPRs (x0-x31)</text>
-            <text x="252" y="225" font-size="6.8" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">2R / 1W Ports</text>
-            <text x="252" y="238" font-size="6.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">Sync Clocked</text>
+  <!-- 64-Bit Integer Register File -->
+  <rect x="242" y="136" width="120" height="52" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.4"/>
+  <text x="250" y="148" font-size="9.2" font-weight="900" fill="#000000">64-BIT REGFILE</text>
+  <text x="250" y="159" font-size="8.2" font-weight="900" fill="#000000">32 GPRs (x0-x31)</text>
+  <text x="250" y="169" font-size="8.2" font-weight="900" fill="#000000">2R / 1W Ports</text>
+  <text x="250" y="180" font-size="8.0" font-weight="900" fill="#000000">Sync Clocked</text>
 
-            <!-- 64-Bit Floating-Point Register File -->
-            <rect x="245" y="266" width="110" height="74" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.5"/>
-            <text x="252" y="282" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">64-BIT FPU REGS</text>
-            <text x="252" y="295" font-size="6.8" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">32 FPRs (f0-f31)</text>
-            <text x="252" y="307" font-size="6.8" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">3R / 1W Ports</text>
-            <text x="252" y="320" font-size="6.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">IEEE 754 DP</text>
+  <!-- 64-Bit Floating-Point Register File -->
+  <rect x="242" y="193" width="120" height="52" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.4"/>
+  <text x="250" y="205" font-size="9.2" font-weight="900" fill="#000000">64-BIT FPU REGS</text>
+  <text x="250" y="216" font-size="8.2" font-weight="900" fill="#000000">32 FPRs (f0-f31)</text>
+  <text x="250" y="226" font-size="8.2" font-weight="900" fill="#000000">3R / 1W Ports</text>
+  <text x="250" y="237" font-size="8.0" font-weight="900" fill="#000000">IEEE 754 DP</text>
 
-            <!-- 64-Bit Execution Units Stack -->
-            <rect x="368" y="184" width="117" height="40" rx="4" fill="#c9f3f4" stroke="#151b20" stroke-width="1.5"/>
-            <text x="375" y="200" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">64-BIT ALU &amp; AGU</text>
-            <text x="375" y="213" font-size="6.5" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">1-Cycle Int &amp; Effective Addr</text>
+  <!-- 64-Bit Execution Units Stack -->
+  <rect x="368" y="136" width="130" height="32" rx="4" fill="#c9f3f4" stroke="#151b20" stroke-width="1.4"/>
+  <text x="375" y="148" font-size="9.2" font-weight="900" fill="#000000">64-BIT ALU &amp; AGU</text>
+  <text x="375" y="160" font-size="8.0" font-weight="900" fill="#000000">1-Cycle Int &amp; Eff. Addr</text>
 
-            <rect x="368" y="232" width="117" height="42" rx="4" fill="#c9f3f4" stroke="#151b20" stroke-width="1.5"/>
-            <text x="375" y="248" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">64-BIT MULDIV (M)</text>
-            <text x="375" y="261" font-size="6.8" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">Mul: 3-4 cyc &#8226; Div: Radix-4</text>
+  <rect x="368" y="173" width="130" height="34" rx="4" fill="#c9f3f4" stroke="#151b20" stroke-width="1.4"/>
+  <text x="375" y="185" font-size="9.2" font-weight="900" fill="#000000">64-BIT MULDIV (M)</text>
+  <text x="375" y="197" font-size="8.0" font-weight="900" fill="#000000">Mul: 3-4 cyc &#8226; Radix-4 Div</text>
 
-            <rect x="368" y="282" width="117" height="46" rx="4" fill="#c9f3f4" stroke="#151b20" stroke-width="1.5"/>
-            <text x="375" y="298" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">IEEE 754 FPU (F/D)</text>
-            <text x="375" y="310" font-size="6.8" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">Fused Multiply-Add (FMA)</text>
-            <text x="375" y="320" font-size="6.5" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">Pipelined SP/DP &#8226; 4-5 cyc</text>
+  <rect x="368" y="212" width="130" height="33" rx="4" fill="#c9f3f4" stroke="#151b20" stroke-width="1.4"/>
+  <text x="375" y="224" font-size="9.2" font-weight="900" fill="#000000">IEEE 754 FPU (F/D)</text>
+  <text x="375" y="233.5" font-size="7.8" font-weight="900" fill="#000000">Fused Multiply-Add (FMA)</text>
+  <text x="375" y="241.5" font-size="7.5" font-weight="900" fill="#000000">Pipelined SP/DP &#8226; 4-5 cyc</text>
 
-            <!-- CSR, PMP & Privilege Controller -->
-            <rect x="245" y="348" width="240" height="50" rx="4" fill="#ffd8ce" stroke="#151b20" stroke-width="1.5"/>
-            <text x="255" y="364" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">PRIVILEGED CSR &amp; PMP CONTROLLER</text>
-            <text x="255" y="377" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">&#8226; Modes: Machine (M) &#8226; Supervisor (S) &#8226; User (U)</text>
-            <text x="255" y="388" font-size="6.8" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">&#8226; satp Base Register &#8226; 16-Region PMP Memory Firewall</text>
+  <!-- CSR, PMP & Privilege Controller -->
+  <rect x="242" y="250" width="256" height="38" rx="4" fill="#ffd8ce" stroke="#151b20" stroke-width="1.4"/>
+  <text x="250" y="262" font-size="9.4" font-weight="900" fill="#000000">PRIVILEGED CSR &amp; PMP CONTROLLER</text>
+  <text x="250" y="272" font-size="8.0" font-weight="900" fill="#000000">&#8226; Modes: Machine (M) &#8226; Supervisor (S) &#8226; User (U)</text>
+  <text x="250" y="281" font-size="8.0" font-weight="900" fill="#000000">&#8226; satp Register &#8226; 16-Region PMP Firewall</text>
 
-            <!-- ZONE 3: VIRTUAL MEMORY, PTW & L1-D CACHE (x=510 to 735) -->
-            <rect x="510" y="48" width="225" height="395" rx="6" fill="#fffaf0" stroke="#151b20" stroke-width="1.8" stroke-dasharray="4 3"/>
-            <rect x="510" y="48" width="225" height="22" rx="5" fill="#e7f4c8" stroke="#151b20" stroke-width="1.8"/>
-            <text x="518" y="63" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">ZONE 3: SV39 MMU &amp; L1-D CACHE</text>
+  <!-- Dispatch arrows -->
+  <path d="M 330 131 L 330 134" fill="none" stroke="#151b20" stroke-width="1.6" marker-end="url(#arrowBaseApp)"/>
+  <path d="M 410 131 L 410 134" fill="none" stroke="#151b20" stroke-width="1.6" marker-end="url(#arrowBaseApp)"/>
 
-            <!-- DTLB Block -->
-            <rect x="525" y="78" width="195" height="46" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.5"/>
-            <text x="535" y="93" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">DATA TLB (DTLB)</text>
-            <text x="535" y="105" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">32-Entry CAM &#8226; 1-Cycle Load/Store Translation</text>
-            <text x="535" y="116" font-size="6.8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">&#10003; Hit: Virtual VA[38:0] &#8594; Physical PA[55:0]</text>
+  <!-- ZONE 3: SV39 MMU & L1-D CACHE (x=514 to 734, w=220) -->
+  <rect x="514" y="36" width="220" height="260" rx="6" fill="#fffaf0" stroke="#151b20" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <rect x="514" y="36" width="220" height="20" rx="5" fill="#e7f4c8" stroke="#151b20" stroke-width="1.8"/>
+  <text x="522" y="50" font-size="11.0" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">ZONE 3: SV39 MMU &amp; L1-D CACHE</text>
 
-            <!-- Sv39 Radix-Tree Hardware Page Table Walker (PTW) -->
-            <rect x="525" y="132" width="195" height="74" rx="4" fill="#e2dfff" stroke="#151b20" stroke-width="1.5"/>
-            <text x="535" y="147" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">SV39 PAGE TABLE WALKER (PTW)</text>
-            <text x="535" y="160" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">3-Level Hardware DRAM Radix Walk on TLB Miss:</text>
-            <text x="535" y="172" font-size="6.8" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">1. Level 2 (VPN[2]): satp.PPN &#215; 4KB &#8594; PTE2</text>
-            <text x="535" y="183" font-size="6.8" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">2. Level 1 (VPN[1]): PTE2.PPN &#215; 4KB &#8594; PTE1</text>
-            <text x="535" y="194" font-size="6.8" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">3. Level 0 (VPN[0]): Leaf PTE &#8594; Fill DTLB/ITLB</text>
+  <!-- DTLB Block -->
+  <rect x="522" y="62" width="204" height="34" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.4"/>
+  <text x="530" y="74" font-size="9.6" font-weight="900" fill="#000000">DATA TLB (DTLB)</text>
+  <text x="530" y="84" font-size="8.0" font-weight="900" fill="#000000">32-Entry CAM &#8226; 1-Cycle Translation</text>
+  <text x="530" y="92" font-size="7.8" font-weight="900" fill="#000000">Hit: VA[38:0] &#8594; PA[55:0]</text>
 
-            <!-- Arrow from DTLB to PTW on miss -->
-            <path d="M 680 124 L 680 130" fill="none" stroke="#151b20" stroke-width="1.8" marker-end="url(#arrowBaseApp)"/>
+  <!-- SV39 Page Table Walker -->
+  <rect x="522" y="101" width="204" height="60" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.4"/>
+  <text x="530" y="112" font-size="9.4" font-weight="900" fill="#000000">SV39 PAGE TABLE WALKER (PTW)</text>
+  <text x="530" y="122" font-size="7.8" font-weight="900" fill="#000000">3-Level Radix Walk on TLB Miss:</text>
+  <text x="530" y="131" font-size="7.6" font-weight="900" fill="#000000">1. L2 (VPN[2]): satp.PPN × 4KB &#8594; PTE2</text>
+  <text x="530" y="140" font-size="7.6" font-weight="900" fill="#000000">2. L1 (VPN[1]): PTE2.PPN × 4KB &#8594; PTE1</text>
+  <text x="530" y="149" font-size="7.6" font-weight="900" fill="#000000">3. L0 (VPN[0]): Leaf PTE &#8594; Fill TLB</text>
 
-            <!-- Non-Blocking L1 Data Cache -->
-            <rect x="525" y="214" width="195" height="64" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.5"/>
-            <text x="535" y="230" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">L1-D CACHE (32 KB, 8-WAY)</text>
-            <text x="535" y="244" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">VIPT &#8226; Write-Back &amp; Write-Allocate</text>
-            <text x="535" y="256" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">Store-to-Load Forwarding Queue</text>
-            <text x="535" y="269" font-size="6.8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">&#10003; Hit: 2-3 Clock Cycle Load-to-Use</text>
+  <!-- Arrow from DTLB to PTW on miss -->
+  <path d="M 670 96 L 670 99" fill="none" stroke="#151b20" stroke-width="1.6" marker-end="url(#arrowBaseApp)"/>
 
-            <!-- AGU line feeding DTLB and L1D -->
-            <path d="M 485 204 L 515 204 L 515 95 L 523 95" fill="none" stroke="#151b20" stroke-width="1.8" marker-end="url(#arrowBaseApp)"/>
-            <path d="M 515 204 L 515 238 L 523 238" fill="none" stroke="#151b20" stroke-width="1.8" marker-end="url(#arrowBaseApp)"/>
+  <!-- Non-Blocking L1 Data Cache -->
+  <rect x="522" y="166" width="204" height="44" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.4"/>
+  <text x="530" y="177.5" font-size="9.6" font-weight="900" fill="#000000">L1-D CACHE (32 KB, 8-WAY)</text>
+  <text x="530" y="187.5" font-size="8.0" font-weight="900" fill="#000000">VIPT &#8226; Write-Back &amp; Write-Allocate</text>
+  <text x="530" y="196.5" font-size="7.8" font-weight="900" fill="#000000">Store-to-Load Forwarding Queue</text>
+  <text x="530" y="205.5" font-size="7.6" font-weight="900" fill="#000000">Hit: 2-3 Clock Cycle Load-to-Use</text>
 
-            <!-- Miss Status Holding Registers (MSHR) -->
-            <rect x="525" y="286" width="195" height="48" rx="4" fill="#ffd8ce" stroke="#151b20" stroke-width="1.5"/>
-            <text x="535" y="302" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">MSHR SUBSYSTEM (1 TO 16 BUFFERS)</text>
-            <text x="535" y="315" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">Tracks Concurrent In-Flight DRAM Misses</text>
-            <text x="535" y="327" font-size="6.8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">&#8594; Enables Hit-Under-Miss Execution</text>
+  <!-- AGU line feeding DTLB and L1D -->
+  <path d="M 498 152 L 510 152 L 510 77 L 520 77" fill="none" stroke="#151b20" stroke-width="1.6" marker-end="url(#arrowBaseApp)"/>
+  <path d="M 510 152 L 510 186 L 520 186" fill="none" stroke="#151b20" stroke-width="1.6" marker-end="url(#arrowBaseApp)"/>
 
-            <!-- Physical Memory Protection Filter -->
-            <rect x="525" y="342" width="195" height="50" rx="4" fill="#ffd8ce" stroke="#151b20" stroke-width="1.5"/>
-            <text x="535" y="358" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">PMP REGION FIREWALL (16 CHANNELS)</text>
-            <text x="535" y="371" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">Validates Physical Address vs. pmpaddr0-15</text>
-            <text x="535" y="382" font-size="6.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">&#9888; Traps: Access Violation &#8594; Trap FSM</text>
+  <!-- Miss Status Holding Registers (MSHR) -->
+  <rect x="522" y="214" width="204" height="36" rx="4" fill="#ffd8ce" stroke="#151b20" stroke-width="1.4"/>
+  <text x="530" y="226" font-size="9.4" font-weight="900" fill="#000000">MSHR SUBSYSTEM (1 TO 16 BUFFERS)</text>
+  <text x="530" y="236" font-size="8.0" font-weight="900" fill="#000000">Tracks Concurrent In-Flight DRAM Misses</text>
+  <text x="530" y="245" font-size="7.6" font-weight="900" fill="#000000">&#8594; Enables Hit-Under-Miss Execution</text>
 
-            <!-- ZONE 4: SYSTEM INTERCONNECT & COHERENCE (x=750 to 920) -->
-            <rect x="750" y="48" width="170" height="395" rx="6" fill="#fffaf0" stroke="#151b20" stroke-width="1.8" stroke-dasharray="4 3"/>
-            <rect x="750" y="48" width="170" height="22" rx="5" fill="#ffd8ce" stroke="#151b20" stroke-width="1.8"/>
-            <text x="758" y="63" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">ZONE 4: SYSTEM COHERENCE</text>
+  <!-- Physical Memory Protection Filter -->
+  <rect x="522" y="254" width="204" height="34" rx="4" fill="#ffd8ce" stroke="#151b20" stroke-width="1.4"/>
+  <text x="530" y="265" font-size="9.2" font-weight="900" fill="#000000">PMP REGION FIREWALL (16 CHANNELS)</text>
+  <text x="530" y="274.5" font-size="7.8" font-weight="900" fill="#000000">Validates PA vs. pmpaddr0-15</text>
+  <text x="530" y="283" font-size="7.5" font-weight="900" fill="#000000">Traps: Access Violation &#8594; Trap FSM</text>
 
-            <!-- Coherent Cache Crossbar Interface -->
-            <rect x="760" y="78" width="150" height="74" rx="4" fill="#ffd8ce" stroke="#151b20" stroke-width="1.5"/>
-            <text x="768" y="93" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">COHERENT CROSSBAR</text>
-            <text x="768" y="106" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">TileLink-C / BedRock / AXI4</text>
-            <text x="768" y="119" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">5 Independent Channels:</text>
-            <rect x="764" y="125" width="142" height="18" rx="3" fill="#fffaf0" stroke="#151b20" stroke-width="1.0"/>
-            <text x="768" y="137.5" font-size="6.5" font-family="var(--md-code-font, monospace)" fill="#000000" font-weight="900">A:Acq B:Prb C:Rel D:Gnt E:Ack</text>
+  <!-- ZONE 4: SYSTEM INTERCONNECT & COHERENCE (x=742 to 946, w=204) -->
+  <rect x="742" y="36" width="204" height="260" rx="6" fill="#fffaf0" stroke="#151b20" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <rect x="742" y="36" width="204" height="20" rx="5" fill="#ffd8ce" stroke="#151b20" stroke-width="1.8"/>
+  <text x="750" y="50" font-size="11.0" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">ZONE 4: SYSTEM COHERENCE</text>
 
-            <!-- Directory-Based MESI Coherence -->
-            <rect x="760" y="160" width="150" height="82" rx="4" fill="#e2dfff" stroke="#151b20" stroke-width="1.5"/>
-            <text x="768" y="176" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">MESI COHERENCE ENGINE</text>
-            <text x="768" y="190" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">&#8226; Modified (M): Exclusive Dirty</text>
-            <text x="768" y="202" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">&#8226; Exclusive (E): Exclusive Clean</text>
-            <text x="768" y="214" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">&#8226; Shared (S): Read-only Copy</text>
-            <text x="768" y="226" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">&#8226; Invalid (I): Miss Required</text>
+  <!-- Coherent Cache Crossbar Interface -->
+  <rect x="750" y="62" width="188" height="48" rx="4" fill="#ffd8ce" stroke="#151b20" stroke-width="1.4"/>
+  <text x="758" y="74" font-size="9.6" font-weight="900" fill="#000000">COHERENT CROSSBAR</text>
+  <text x="758" y="84" font-size="8.2" font-weight="900" fill="#000000">TileLink-C / BedRock / AXI4</text>
+  <text x="758" y="93" font-size="7.8" font-weight="900" fill="#000000">5 Independent Channels:</text>
+  <rect x="754" y="96" width="180" height="12" rx="2.5" fill="#fffaf0" stroke="#151b20" stroke-width="0.9"/>
+  <text x="758" y="105" font-size="7.2" font-weight="900" fill="#000000">A:Acq B:Prb C:Rel D:Gnt E:Ack</text>
 
-            <!-- 64-Bit Outbound Master Bus Port -->
-            <rect x="760" y="250" width="150" height="92" rx="4" fill="#ffd8ce" stroke="#151b20" stroke-width="1.5"/>
-            <text x="768" y="266" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">SYSTEM BUS MASTER</text>
-            <text x="768" y="279" font-size="7" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">&#9650; OUT: read/write req</text>
-            <text x="768" y="291" font-size="7" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">&#9660; IN:  read/write grant</text>
-            <text x="768" y="303" font-size="7" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">&#9650; OUT: 64-bit addr &amp; data</text>
-            <text x="768" y="315" font-size="7" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">&#9660; IN:  response data valid</text>
-            <text x="768" y="327" font-size="6.5" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">Burst transfer engine</text>
+  <!-- Directory-Based MESI Coherence -->
+  <rect x="750" y="114" width="188" height="58" rx="4" fill="#e2dfff" stroke="#151b20" stroke-width="1.4"/>
+  <text x="758" y="126" font-size="9.6" font-weight="900" fill="#000000">MESI COHERENCE ENGINE</text>
+  <text x="758" y="137" font-size="8.0" font-weight="900" fill="#000000">&#8226; Modified (M): Exclusive Dirty</text>
+  <text x="758" y="147" font-size="8.0" font-weight="900" fill="#000000">&#8226; Exclusive (E): Exclusive Clean</text>
+  <text x="758" y="157" font-size="8.0" font-weight="900" fill="#000000">&#8226; Shared (S): Read-only Copy</text>
+  <text x="758" y="167" font-size="8.0" font-weight="900" fill="#000000">&#8226; Invalid (I): Miss Required</text>
 
-            <!-- Outbound to Shared L2 / System Fabric / DRAM -->
-            <rect x="760" y="350" width="150" height="50" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.5"/>
-            <text x="768" y="366" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">SHARED L2 &amp; DRAM</text>
-            <text x="768" y="379" font-size="7" fill="#000000" font-weight="900" font-family="var(--md-code-font, monospace)">External Memory Gateway</text>
-            <text x="768" y="390" font-size="6.8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">&#8594; 50-100 ns DRAM Latency</text>
+  <!-- 64-Bit Outbound Master Bus Port -->
+  <rect x="750" y="176" width="188" height="66" rx="4" fill="#ffd8ce" stroke="#151b20" stroke-width="1.4"/>
+  <text x="758" y="188" font-size="9.6" font-weight="900" fill="#000000">SYSTEM BUS MASTER</text>
+  <text x="758" y="199" font-size="8.0" font-weight="900" fill="#000000">OUT: read/write req &#8226; IN: grant</text>
+  <text x="758" y="209" font-size="8.0" font-weight="900" fill="#000000">OUT: 64-bit addr &amp; data</text>
+  <text x="758" y="219" font-size="8.0" font-weight="900" fill="#000000">IN:  response data valid</text>
+  <text x="758" y="229" font-size="7.6" font-weight="900" fill="#000000">Burst transfer engine</text>
 
-            <!-- Connection lines between Memory Blocks and Bus -->
-            <path d="M 720 160 L 758 160" fill="none" stroke="#151b20" stroke-width="1.8" marker-end="url(#arrowBaseApp)"/>
-            <path d="M 720 310 L 758 310" fill="none" stroke="#151b20" stroke-width="1.8" marker-end="url(#arrowBaseApp)"/>
-            <path d="M 835 342 L 835 348" fill="none" stroke="#151b20" stroke-width="1.8" marker-end="url(#arrowBaseApp)"/>
+  <!-- Outbound to Shared L2 / System Fabric / DRAM -->
+  <rect x="750" y="246" width="188" height="42" rx="4" fill="#e7f4c8" stroke="#151b20" stroke-width="1.4"/>
+  <text x="758" y="258" font-size="9.6" font-weight="900" fill="#000000">SHARED L2 &amp; DRAM</text>
+  <text x="758" y="269" font-size="8.0" font-weight="900" fill="#000000">External Memory Gateway</text>
+  <text x="758" y="279" font-size="7.6" font-weight="900" fill="#000000">&#8594; 50-100 ns DRAM Latency</text>
 
-            <!-- SYNCHRONOUS COMMIT HIGHWAY (PURPLE) & REDIRECTION TRACES -->
-            <!-- Writeback commit loopback to Register Files -->
-            <path d="M 720 250 L 738 250 L 738 422 L 660 422" fill="none" stroke="#151b20" stroke-width="2.5"/>
-            <path d="M 360 422 L 225 422 L 225 220 L 243 220" fill="none" stroke="#151b20" stroke-width="2.5" marker-end="url(#arrowBaseApp)"/>
-            <rect x="360" y="412" width="300" height="20" rx="4" fill="#e2dfff" stroke="#151b20" stroke-width="1.5"/>
-            <circle cx="370" cy="422" r="3.5" fill="#151b20"/>
-            <text x="380" y="425.5" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">SYNCHRONOUS COMMIT HIGHWAY: Writeback Result &#8594; RegFiles</text>
+  <!-- Connection lines between Memory Blocks and Bus -->
+  <path d="M 726 126 L 748 126" fill="none" stroke="#151b20" stroke-width="1.6" marker-end="url(#arrowBaseApp)"/>
+  <path d="M 726 230 L 748 230" fill="none" stroke="#151b20" stroke-width="1.6" marker-end="url(#arrowBaseApp)"/>
+  <path d="M 844 242 L 844 244" fill="none" stroke="#151b20" stroke-width="1.6" marker-end="url(#arrowBaseApp)"/>
 
-            <!-- Branch Misprediction Redirection Line to PC Mux -->
-            <path d="M 120 312 L 120 320 L 105 320" fill="none" stroke="#151b20" stroke-width="1.8"/>
-            <rect x="25" y="312" width="80" height="16" rx="3" fill="#ffd8ce" stroke="#151b20" stroke-width="1.2"/>
-            <text x="65" y="323" font-size="6.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">BR REDIRECT</text>
-            <path d="M 25 320 L 15 320 L 15 97 L 28 97" fill="none" stroke="#151b20" stroke-width="1.8" marker-end="url(#arrowBaseApp)"/>
+  <!-- SYNCHRONOUS COMMIT HIGHWAY (PURPLE) & REDIRECTION TRACES -->
+  <path d="M 726 188 L 736 188 L 736 303 L 640 303" fill="none" stroke="#151b20" stroke-width="2.2"/>
+  <path d="M 320 303 L 230 303 L 230 162 L 240 162" fill="none" stroke="#151b20" stroke-width="2.2" marker-end="url(#arrowBaseApp)"/>
+  <rect x="320" y="297" width="320" height="16" rx="3" fill="#e2dfff" stroke="#151b20" stroke-width="1.2"/>
+  <circle cx="328" cy="305" r="2.8" fill="#151b20"/>
+  <text x="336" y="308.5" font-size="8.2" font-weight="900" fill="#000000">SYNCHRONOUS COMMIT HIGHWAY: Writeback Result &#8594; RegFiles</text>
 
-            <!-- Trap Vector mtvec / stvec line from CSR to PC Mux -->
-            <path d="M 245 373 L 10 373 L 10 85 L 28 85" fill="none" stroke="#151b20" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowBaseApp)"/>
+  <!-- Branch Misprediction Redirection Line to PC Mux -->
+  <rect x="18" y="240" width="68" height="14" rx="2.5" fill="#ffd8ce" stroke="#151b20" stroke-width="1.0"/>
+  <text x="52" y="250" font-size="7.0" font-weight="900" fill="#000000" text-anchor="middle">BR REDIRECT</text>
+  <path d="M 18 247 L 10 247 L 10 74 L 20 74" fill="none" stroke="#151b20" stroke-width="1.5" marker-end="url(#arrowBaseApp)"/>
 
-            <!-- BOTTOM BUS KEY LEGEND & METRICS STRIP -->
-            <rect x="20" y="454" width="900" height="28" rx="5" fill="#fffaf0" stroke="#151b20" stroke-width="1.8"/>
-            <rect x="30" y="462" width="14" height="12" rx="2" fill="#c9f3f4" stroke="#151b20" stroke-width="1"/>
-            <text x="50" y="471.5" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">Compute / ALU</text>
+  <!-- Trap Vector mtvec / stvec line from CSR to PC Mux -->
+  <path d="M 246 288 L 246 308 L 6 308 L 6 68 L 20 68" fill="none" stroke="#151b20" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrowBaseApp)"/>
 
-            <rect x="155" y="462" width="14" height="12" rx="2" fill="#e7f4c8" stroke="#151b20" stroke-width="1"/>
-            <text x="175" y="471.5" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">Memory / Caches / TLB</text>
+  <!-- BOTTOM BUS KEY LEGEND & METRICS STRIP -->
+  <rect x="14" y="317" width="932" height="20" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.5"/>
+  <rect x="24" y="322" width="12" height="10" rx="1.5" fill="#c9f3f4" stroke="#151b20" stroke-width="0.8"/>
+  <text x="40" y="330" font-size="8.5" font-weight="900" fill="#000000">Compute / ALU</text>
 
-            <rect x="325" y="462" width="14" height="12" rx="2" fill="#fff0b9" stroke="#151b20" stroke-width="1"/>
-            <text x="345" y="471.5" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">Control / Decode / Issue</text>
+  <rect x="148" y="322" width="12" height="10" rx="1.5" fill="#e7f4c8" stroke="#151b20" stroke-width="0.8"/>
+  <text x="164" y="330" font-size="8.5" font-weight="900" fill="#000000">Memory / Caches / TLB</text>
 
-            <rect x="500" y="462" width="14" height="12" rx="2" fill="#ffd8ce" stroke="#151b20" stroke-width="1"/>
-            <text x="520" y="471.5" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">Queue / Interconnect / MSHR</text>
+  <rect x="316" y="322" width="12" height="10" rx="1.5" fill="#fff0b9" stroke="#151b20" stroke-width="0.8"/>
+  <text x="332" y="330" font-size="8.5" font-weight="900" fill="#000000">Control / Decode / Issue</text>
 
-            <rect x="690" y="462" width="14" height="12" rx="2" fill="#e2dfff" stroke="#151b20" stroke-width="1"/>
-            <text x="710" y="471.5" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">Commit / PTW / MESI</text>
+  <rect x="496" y="322" width="12" height="10" rx="1.5" fill="#ffd8ce" stroke="#151b20" stroke-width="0.8"/>
+  <text x="512" y="330" font-size="8.5" font-weight="900" fill="#000000">Queue / Interconnect / MSHR</text>
 
-            <line x1="845" y1="468" x2="865" y2="468" stroke="#151b20" stroke-width="1.8" stroke-dasharray="3 2"/>
-            <text x="872" y="471.5" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">Trap/Dash</text>
+  <rect x="696" y="322" width="12" height="10" rx="1.5" fill="#e2dfff" stroke="#151b20" stroke-width="0.8"/>
+  <text x="712" y="330" font-size="8.5" font-weight="900" fill="#000000">Commit / PTW / MESI</text>
 
-            <!-- Bottom Metrics Strip -->
-            <rect x="20" y="488" width="900" height="26" rx="5" fill="#f6f0dc" stroke="#151b20" stroke-width="1.5"/>
-            <circle cx="32" cy="501" r="3.5" fill="#151b20"/>
-            <text x="44" y="504.5" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">METRICS: Fmax: 1.0 &#8211; 2.0 GHz (16nm/22nm) &#8226; Area: 135 &#8211; 680 kGE &#8226; Sv39 3-Level MMU &#8226; MSHR Concurrency: 1&#8211;16 &#8226; Full Linux 6.1 Boot</text>
-          </svg>
+  <line x1="856" y1="327" x2="874" y2="327" stroke="#151b20" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="880" y="330" font-size="8.5" font-weight="900" fill="#000000">Trap/Dash</text>
+
+  <!-- Bottom Metrics Strip -->
+  <rect x="14" y="341" width="932" height="18" rx="4" fill="#f6f0dc" stroke="#151b20" stroke-width="1.4"/>
+  <circle cx="24" cy="350" r="2.8" fill="#151b20"/>
+  <text x="34" y="353.5" font-size="8.6" font-weight="900" fill="#000000">METRICS: Fmax: 1.0 &#8211; 2.0 GHz (16nm/22nm) &#8226; Area: 1.45 &#8211; 10.0 MGE (Core+L1) &#8226; Sv39 3-Level MMU &#8226; MSHR Concurrency: 1&#8211;16 &#8226; RV64GC Linux-Ready</text>
+</svg>
         </div>
         <p class="schematic-caption">
           <strong>Figure 1.0:</strong> Universal architectural datapath and memory hierarchy topology of a 64-bit RV64GC application processor core. Virtual addresses flow from Fetch/Execute into the split ITLB/DTLB. On a TLB miss, the hardware Page Table Walker (PTW) autonomously traverses the 3-level Sv39 radix tree in memory. The non-blocking L1 Data Cache employs Miss Status Holding Registers (MSHRs) to sustain multiple outstanding DRAM misses while the execution core continues processing instructions.
@@ -5102,16 +5133,15 @@ const appCoreDossiers = [
   <text x="820" y="489.0" text-anchor="end" font-size="10.8" font-weight="700" fill="#334155" font-family="monospace">1.0 GHz</text>
   <text x="878" y="489.0" text-anchor="end" font-size="10.8" font-weight="800" fill="#151b20" font-family="monospace">170k</text>
   <text x="934" y="489.0" text-anchor="end" font-size="10.8" font-weight="800" fill="#151b20" font-family="monospace">BR</text>
-  <rect x="14" y="516" width="932" height="56" fill="#f6f0dc" stroke="#151b20" stroke-width="1.5" rx="6"/>
-  <rect x="32" y="526" width="11" height="11" fill="#d97706" rx="2"/>
-  <text x="48" y="536" font-size="10.2" font-weight="800" fill="#151b20" font-family="sans-serif">Amber: OoO Superscalar (4–16 MSHRs)</text>
-  <rect x="298" y="526" width="11" height="11" fill="#0284c7" rx="2"/>
-  <text x="314" y="536" font-size="10.2" font-weight="800" fill="#151b20" font-family="sans-serif">Cyan: Minimal In-Order</text>
-  <rect x="482" y="526" width="11" height="11" fill="#059669" rx="2"/>
-  <text x="498" y="536" font-size="10.2" font-weight="800" fill="#151b20" font-family="sans-serif">Mint: Industrial Scoreboard</text>
-  <rect x="694" y="526" width="11" height="11" fill="#e11d48" rx="2"/>
-  <text x="710" y="536" font-size="10.2" font-weight="800" fill="#151b20" font-family="sans-serif">Coral: Coherent Multi-Core Tile</text>
-  <text x="480.0" y="558" text-anchor="middle" font-size="9.8" font-weight="700" fill="#334155" font-family="monospace">Linux 6.1 LTS memcpy bandwidth (MB/s) combining SCORE Verilator/Icarus RTL traces with reference-node ASIC f_max</text>
+  <rect x="14" y="514" width="932" height="58" fill="#f6f0dc" stroke="#151b20" stroke-width="1.8" rx="6"/>
+  <circle cx="66" cy="534" r="6.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+  <text x="80" y="539" font-size="16.0" font-weight="900" fill="#151b20" font-family="sans-serif">Cyan: Arch 1 Minimal In-Order</text>
+  <circle cx="520" cy="534" r="6.5" fill="#d1fae5" stroke="#059669" stroke-width="2.2"/>
+  <text x="534" y="539" font-size="16.0" font-weight="900" fill="#151b20" font-family="sans-serif">Mint: Arch 2 Industrial Scoreboard</text>
+  <circle cx="66" cy="558" r="6.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.2"/>
+  <text x="80" y="563" font-size="16.0" font-weight="900" fill="#151b20" font-family="sans-serif">Coral: Arch 3 Coherent Multi-Core Tile</text>
+  <circle cx="520" cy="558" r="6.5" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+  <text x="534" y="563" font-size="16.0" font-weight="900" fill="#151b20" font-family="sans-serif">Amber: Arch 4 OoO Superscalar</text>
 </svg>
       </div>
       <p class="schematic-caption">
@@ -5223,16 +5253,15 @@ const appCoreDossiers = [
   <circle cx="866.2" cy="99.1" r="7.2" fill="#fef3c7" stroke="#d97706" stroke-width="2.3"/>
   <circle cx="866.2" cy="99.1" r="2.5" fill="#d97706"/>
   <text x="866.2" y="79.7" text-anchor="end" font-size="10.6" font-weight="900" fill="#151b20" font-family="sans-serif">XiangShan 6-w (680k) ★</text>
-  <rect x="16" y="492" width="928" height="58" fill="#f6f0dc" stroke="#151b20" stroke-width="1.5" rx="6"/>
-  <circle cx="36" cy="511" r="5.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-  <text x="47" y="515" font-size="10.2" font-weight="800" fill="#151b20" font-family="sans-serif">Cyan: Arch 1 Minimal In-Order</text>
-  <circle cx="274" cy="511" r="5.5" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
-  <text x="285" y="515" font-size="10.2" font-weight="800" fill="#151b20" font-family="sans-serif">Mint: Arch 2 Scoreboard / DSP</text>
-  <circle cx="506" cy="511" r="5.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
-  <text x="517" y="515" font-size="10.2" font-weight="800" fill="#151b20" font-family="sans-serif">Coral: Arch 3 Coherent Multi-Core</text>
-  <circle cx="742" cy="511" r="5.5" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-  <text x="753" y="515" font-size="10.2" font-weight="800" fill="#151b20" font-family="sans-serif">Amber: Arch 4 OoO Superscalar</text>
-  <text x="480.0" y="537" text-anchor="middle" font-size="9.8" font-weight="700" fill="#334155" font-family="monospace">Provenance: SCORE Verilator/Icarus RTL traces scaled at reference-node ASIC f_max (12–28 nm) • Area in NAND2 kGE</text>
+  <rect x="16" y="494" width="928" height="56" fill="#f6f0dc" stroke="#151b20" stroke-width="1.8" rx="6"/>
+  <circle cx="76" cy="513" r="6.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+  <text x="90" y="518" font-size="16.0" font-weight="900" fill="#151b20" font-family="sans-serif">Cyan: Arch 1 Minimal In-Order</text>
+  <circle cx="536" cy="513" r="6.5" fill="#d1fae5" stroke="#059669" stroke-width="2.2"/>
+  <text x="550" y="518" font-size="16.0" font-weight="900" fill="#151b20" font-family="sans-serif">Mint: Arch 2 Scoreboard / DSP</text>
+  <circle cx="76" cy="537" r="6.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.2"/>
+  <text x="90" y="542" font-size="16.0" font-weight="900" fill="#151b20" font-family="sans-serif">Coral: Arch 3 Coherent Multi-Core</text>
+  <circle cx="536" cy="537" r="6.5" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+  <text x="550" y="542" font-size="16.0" font-weight="900" fill="#151b20" font-family="sans-serif">Amber: Arch 4 OoO Superscalar</text>
 </svg>
       </div>
       <p class="schematic-caption">

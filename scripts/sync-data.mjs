@@ -149,7 +149,7 @@ function categorize(project) {
   const deliverable = (project.top_level_deliverable || "").toLowerCase();
 
   // Explicit mappings to our 4 Categories
-  if (["darkriscv", "hazard3", "ibex", "neorv32", "neorv32 (verilog)", "neorv32 (vhdl)", "picorv32", "scr1", "serv", "veer el2", "veer-el2", "vexriscv", "rv12", "riscv vhdl", "riscv-vhdl", "cva5"].some(k => name.includes(k))) {
+  if (["darkriscv", "hazard3", "ibex", "neorv32", "neorv32 (verilog)", "neorv32 (vhdl)", "picorv32", "scr1", "serv", "veer el2", "veer-el2", "vexriscv", "rv12", "riscv vhdl", "riscv-vhdl", "cva5", "taiga", "orca", "proteus", "kronos", "klessydra"].some(k => name.includes(k))) {
     return {
       id: "category-1",
       number: 1,
@@ -161,7 +161,7 @@ function categorize(project) {
     };
   }
 
-  if (["cva6", "rocket chip", "rocket-chip", "boom", "blackparrot", "black-parrot", "xiangshan", "nutshell", "c906", "c910", "shakti"].some(k => name.includes(k))) {
+  if (["cva6", "rocket chip", "rocket-chip", "boom", "blackparrot", "black-parrot", "xiangshan", "nutshell", "c906", "c910", "shakti", "naxriscv"].some(k => name.includes(k))) {
     return {
       id: "category-2",
       number: 2,
@@ -173,7 +173,7 @@ function categorize(project) {
     };
   }
 
-  if (["ara", "araxl", "spatz", "gemmini"].some(k => name === k || name.startsWith(k + " "))) {
+  if (["ara", "araxl", "spatz", "gemmini", "ventus", "ant-v", "rs5", "vicuna", "vortex", "hwacha"].some(k => name === k || name.startsWith(k + " ") || name.includes(k))) {
     return {
       id: "category-3",
       number: 3,
@@ -181,7 +181,7 @@ function categorize(project) {
       shortTitle: "Vector & Coprocessor Engines",
       level: "Level 3",
       profile: "vector_verilator",
-      benchmarksSummary: "fmatmul, fconv2d, fdotproduct, fft, softmax, gemmini systolic"
+      benchmarksSummary: "fmatmul, fconv2d, fdotproduct, fft, softmax, gemmini systolic, tensor gemm"
     };
   }
 

@@ -3920,7 +3920,7 @@ ceil$), reducing 32-bit delay from 32 steps down to only 5 steps.
     <text x="45" y="365" font-size="10.0" font-weight="700" fill="#151b20">Practical Span:</text>
     <text x="131" y="365" font-size="10.2" font-weight="900" fill="#000000">1–4 cores (MCU class)</text>
     <line x1="45" y1="378" x2="291" y2="378" stroke="#151b20" stroke-width="1" opacity="0.25"/>
-    <text x="168" y="396" font-size="9.6" font-weight="800" fill="#151b20" text-anchor="middle">SCORE Archetype 1 (Autonomous MCUs)</text>
+    <text x="168" y="396" font-size="9.6" font-weight="800" fill="#151b20" text-anchor="middle">SCORE Arch 1 (Autonomous MCUs)</text>
     <text x="168" y="414" font-size="10.4" font-weight="900" fill="#000000" text-anchor="middle">PULPissimo • CROC • OpenTitan</text>
   </g>
 
@@ -4016,13 +4016,13 @@ ceil$), reducing 32-bit delay from 32 steps down to only 5 steps.
     <!-- Spec Card 2 -->
     <rect x="345" y="305" width="270" height="123" rx="6" fill="#fffaf0" stroke="#151b20" stroke-width="1.4"/>
     <text x="355" y="325" font-size="10.0" font-weight="700" fill="#151b20">Switch Area:</text>
-    <text x="437" y="325" font-size="9.9" font-weight="900" fill="#000000">O(N²) full / O(N log N) log</text>
+    <text x="437" y="325" font-size="9.9" font-weight="900" fill="#000000">O(N²) full / O(N log N)</text>
     <text x="355" y="345" font-size="10.0" font-weight="700" fill="#151b20">Bisection BW:</text>
     <text x="437" y="345" font-size="10.2" font-weight="900" fill="#000000">O(N) concurrent paths</text>
     <text x="355" y="365" font-size="10.0" font-weight="700" fill="#151b20">Practical Span:</text>
     <text x="437" y="365" font-size="10.2" font-weight="900" fill="#000000">4–32 (256 log-TCDM)</text>
     <line x1="355" y1="378" x2="605" y2="378" stroke="#151b20" stroke-width="1" opacity="0.25"/>
-    <text x="480" y="396" font-size="9.6" font-weight="800" fill="#151b20" text-anchor="middle">SCORE Archetypes 2, 3 &amp; 5 (Host / Cluster)</text>
+    <text x="480" y="396" font-size="9.6" font-weight="800" fill="#151b20" text-anchor="middle">SCORE Arch 2, 3 &amp; 5 (Host / Cluster)</text>
     <text x="480" y="414" font-size="10.4" font-weight="900" fill="#000000" text-anchor="middle">Cheshire • Snitch Cluster • MemPool</text>
   </g>
 
@@ -4143,7 +4143,7 @@ ceil$), reducing 32-bit delay from 32 steps down to only 5 steps.
     <text x="669" y="365" font-size="10.0" font-weight="700" fill="#151b20">Practical Span:</text>
     <text x="751" y="365" font-size="10.2" font-weight="900" fill="#000000">16–432+ cores</text>
     <line x1="669" y1="378" x2="915" y2="378" stroke="#151b20" stroke-width="1" opacity="0.25"/>
-    <text x="792" y="396" font-size="9.6" font-weight="800" fill="#151b20" text-anchor="middle">SCORE Archetypes 4 &amp; 5 (Tiled Manycore)</text>
+    <text x="792" y="396" font-size="9.6" font-weight="800" fill="#151b20" text-anchor="middle">SCORE Arch 4 &amp; 5 (Tiled Manycore)</text>
     <text x="792" y="414" font-size="10.4" font-weight="900" fill="#000000" text-anchor="middle">OpenPiton • Picobello • Occamy</text>
   </g>
 
@@ -4153,21 +4153,26 @@ ceil$), reducing 32-bit delay from 32 steps down to only 5 steps.
   <g font-family="'Liberation Sans', 'DejaVu Sans', Arial, sans-serif">
     <rect x="24" y="448" width="912" height="68" rx="8" fill="#f6f0dc" stroke="#151b20" stroke-width="2"/>
 
-    <text x="40" y="468" font-size="10.4" font-weight="900" fill="#000000" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace">SWITCH COMPLEXITY (N = 256)</text>
-    <text x="40" y="486" font-size="10.0" font-weight="800" fill="#000000">Bus: 1 arbiter • Full Xbar: 65,536 switches</text>
-    <text x="40" y="503" font-size="10.0" font-weight="700" fill="#151b20">Log-Xbar: ~2K stages • 2D Mesh: 256 routers</text>
+    <!-- Column 1 -->
+    <text x="38" y="467" font-size="10.8" font-weight="900" fill="#000000" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace">SWITCH COMPLEXITY (N = 256)</text>
+    <text x="38" y="485" font-size="10.2" font-weight="800" fill="#000000">Bus: 1 Arbiter • Full Xbar: 65,536</text>
+    <text x="38" y="502" font-size="10.2" font-weight="700" fill="#151b20">Log-Xbar: ~2K • 2D Mesh: 256 NoC</text>
 
-    <line x1="334" y1="458" x2="334" y2="506" stroke="#151b20" stroke-width="1.3" opacity="0.3"/>
+    <!-- Divider 1 -->
+    <line x1="328" y1="456" x2="328" y2="508" stroke="#151b20" stroke-width="1.4" opacity="0.3"/>
 
-    <text x="350" y="468" font-size="10.4" font-weight="900" fill="#000000" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace">ACCESS LATENCY &amp; CONCURRENCY</text>
-    <text x="350" y="486" font-size="10.0" font-weight="800" fill="#000000">Bus: 1 cyc (serialized) • Full Xbar: 1 cyc</text>
-    <text x="350" y="503" font-size="10.0" font-weight="700" fill="#151b20">MemPool Log-TCDM: 2.6 cyc • NoC: 1–2 cyc/hop</text>
+    <!-- Column 2 -->
+    <text x="342" y="467" font-size="10.8" font-weight="900" fill="#000000" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace">ACCESS LATENCY &amp; CONCURRENCY</text>
+    <text x="342" y="485" font-size="10.2" font-weight="800" fill="#000000">Bus: 1 cyc (Serial) • Full Xbar: 1 cyc</text>
+    <text x="342" y="502" font-size="10.2" font-weight="700" fill="#151b20">Log-TCDM: 2.6 cyc • NoC: 1–2 cyc/hop</text>
 
-    <line x1="650" y1="458" x2="650" y2="506" stroke="#151b20" stroke-width="1.3" opacity="0.3"/>
+    <!-- Divider 2 -->
+    <line x1="632" y1="456" x2="632" y2="508" stroke="#151b20" stroke-width="1.4" opacity="0.3"/>
 
-    <text x="666" y="468" font-size="10.4" font-weight="900" fill="#000000" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace">ARCHITECTURAL TRANSITION WALLS</text>
-    <text x="666" y="486" font-size="10.0" font-weight="800" fill="#000000">Bus to Crossbar at &gt;4 cores (arbitration)</text>
-    <text x="666" y="503" font-size="10.0" font-weight="700" fill="#151b20">Crossbar to 2D NoC at &gt;32 masters (wiring)</text>
+    <!-- Column 3 -->
+    <text x="646" y="467" font-size="10.8" font-weight="900" fill="#000000" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace">ARCHITECTURAL TRANSITIONS</text>
+    <text x="646" y="485" font-size="10.2" font-weight="800" fill="#000000">Bus → Crossbar at &gt;4 cores (Arb)</text>
+    <text x="646" y="502" font-size="10.2" font-weight="700" fill="#151b20">Crossbar → 2D NoC at &gt;32 masters</text>
   </g>
 </svg>
             </div>

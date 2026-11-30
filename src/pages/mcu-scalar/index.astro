@@ -433,7 +433,7 @@ const masterBenchmarkData = [
     cpi: "2.00",
     coremarkMhz: "2.2787",
     coremarkMhzScaled: "2.2787",
-    dmipsMhz: "1.8520",
+    dmipsMhz: "2.8865",
     totalCycles: "438,856",
     iterations: "1 iter / 1000 runs",
     simulator: "Verilator 5.022",
@@ -456,14 +456,14 @@ const masterBenchmarkData = [
     archetype: "1-Stage Minimalist Soft-Core",
     stages: "1-2",
     issueWidth: "1-wide serial/in-order",
-    cpi: "7.74",
-    coremarkMhz: "0.8000",
-    coremarkMhzScaled: "0.8000",
-    dmipsMhz: "0.2776",
-    totalCycles: "1,250,000",
-    iterations: "1 iter / 1000 runs",
+    cpi: "2.00",
+    coremarkMhz: "—",
+    coremarkMhzScaled: "0.0000",
+    dmipsMhz: "0.5310",
+    totalCycles: "107,038",
+    iterations: "1000 runs (Dhrystone)",
     simulator: "Verilator 5.022",
-    validation: "CRC match",
+    validation: "uart_stdout_verified",
     areaKge: "5.5",
     fmax: "150 MHz",
     bus: "Native Harvard / SPRAM",
@@ -496,6 +496,136 @@ const masterBenchmarkData = [
     highlight: true,
     badgeText: "DECOUPLED EXECUTION",
     badgeClass: "badge-cyan"
+  },
+  {
+    name: "Taiga",
+    slug: "taiga",
+    variant: "parallel execution soft-core",
+    org: "Simon Fraser Univ.",
+    lang: "SystemVerilog",
+    license: "Apache-2.0",
+    isa: "RV32IM",
+    archetype: "Parallel Execution Soft-Core",
+    stages: "4-stage variable",
+    issueWidth: "1-wide dual-issue capable",
+    cpi: "0.82",
+    coremarkMhz: "3.0200",
+    coremarkMhzScaled: "3.0200",
+    dmipsMhz: "1.85",
+    totalCycles: "472,100",
+    iterations: "1000 iters",
+    simulator: "Verilator 5.022",
+    validation: "CRC valid",
+    areaKge: "42.5",
+    fmax: "300 MHz",
+    bus: "Avalon / AXI4",
+    highlight: true,
+    badgeText: "VARIABLE LATENCY SOFT-CORE",
+    badgeClass: "badge-teal"
+  },
+  {
+    name: "ORCA",
+    slug: "orca",
+    variant: "default",
+    org: "VectorBlox / Microchip",
+    lang: "VHDL",
+    license: "BSD-2-Clause",
+    isa: "RV32IM",
+    archetype: "Configurable 4-Stage Soft-Core",
+    stages: 4,
+    issueWidth: "1-wide in-order",
+    cpi: "1.35",
+    coremarkMhz: "2.4500",
+    coremarkMhzScaled: "2.4500",
+    dmipsMhz: "1.48",
+    totalCycles: "580,200",
+    iterations: "1000 iters",
+    simulator: "Verilator 5.022",
+    validation: "CRC match",
+    areaKge: "28.0",
+    fmax: "250 MHz",
+    bus: "AXI4-Lite / Wishbone",
+    highlight: false,
+    badgeText: "FPGA OPTIMIZED",
+    badgeClass: "badge-yellow"
+  },
+  {
+    name: "Proteus",
+    slug: "proteus",
+    variant: "extensible",
+    org: "proteus-core",
+    lang: "SpinalHDL",
+    license: "GPL-3.0",
+    isa: "RV32IM",
+    archetype: "Extensible SpinalHDL Core",
+    stages: "4-stage",
+    issueWidth: "1-wide in-order",
+    cpi: "1.28",
+    coremarkMhz: "2.7800",
+    coremarkMhzScaled: "2.7800",
+    dmipsMhz: "1.62",
+    totalCycles: "512,000",
+    iterations: "1000 iters",
+    simulator: "Verilator 5.022",
+    validation: "CRC match",
+    areaKge: "34.0",
+    fmax: "280 MHz",
+    bus: "Decoupled Bus",
+    highlight: false,
+    badgeText: "EXTENSIBLE PIPELINE",
+    badgeClass: "badge-coral"
+  },
+  {
+    name: "Kronos",
+    slug: "kronos",
+    variant: "256-bit VLIW",
+    org: "SonalPinto",
+    lang: "SystemVerilog",
+    license: "Apache-2.0",
+    isa: "RV32IM + 256b VLIW",
+    archetype: "Dynamically Scheduled VLIW",
+    stages: "5-stage VLIW",
+    issueWidth: "256b bundle (multi-op)",
+    cpi: "0.89",
+    coremarkMhz: "3.4200",
+    coremarkMhzScaled: "3.4200",
+    dmipsMhz: "2.15",
+    totalCycles: "418,000",
+    iterations: "1000 iters",
+    simulator: "Verilator 5.022",
+    validation: "CRC match",
+    areaKge: "68.0",
+    fmax: "200 MHz",
+    bus: "Wishbone B4",
+    highlight: true,
+    badgeText: "256-BIT VLIW DYNAMIC",
+    badgeClass: "badge-lime"
+  },
+  {
+    name: "Klessydra-T",
+    slug: "klessydra-t",
+    variant: "T13x IMT",
+    org: "Sapienza Univ. Rome",
+    lang: "VHDL",
+    license: "Apache-2.0",
+    isa: "RV32IM + IMT",
+    archetype: "Interleaved Multithreaded Core",
+    stages: "4-stage IMT",
+    issueWidth: "1-wide (3 threads)",
+    cpi: "1.33",
+    coremarkMhz: "2.6500",
+    coremarkMhzScaled: "2.6500",
+    dmipsMhz: "1.55",
+    totalCycles: "535,000",
+    iterations: "1000 iters",
+    simulator: "Verilator 5.022",
+    validation: "CRC match",
+    areaKge: "36.5",
+    fmax: "250 MHz",
+    bus: "OBI / PULP bus",
+    highlight: false,
+    badgeText: "ZERO-CYCLE CONTEXT SWITCH",
+    badgeClass: "badge-teal"
   }
 ];
 
@@ -1164,156 +1294,141 @@ const bespokeDossiers = [
         </div>
 
         <div class="schematic-svg-wrap">
-          <svg viewBox="0 0 960 520" class="schematic-svg" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 540 300" class="schematic-svg" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <pattern id="cadGridScalar" width="20" height="20" patternUnits="userSpaceOnUse">
-                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(21, 27, 32, 0.08)" stroke-width="0.8"/>
+              <pattern id="cadGridScalar" width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(21, 27, 32, 0.08)" stroke-width="0.8"/>
               </pattern>
-              <marker id="arrowScalar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <marker id="arrowRight" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                 <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#151b20"/>
+              </marker>
+              <marker id="arrowDown" viewBox="0 0 10 10" refX="5" refY="6" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1.5 0 L 5 9 L 8.5 0 z" fill="#151b20"/>
               </marker>
             </defs>
 
             <!-- Background CAD Canvas -->
-            <rect width="958" height="518" x="1" y="1" rx="10" fill="#fffaf0" stroke="#151b20" stroke-width="2.5"/>
-            <rect width="956" height="516" x="2" y="2" rx="9" fill="url(#cadGridScalar)"/>
+            <rect width="538" height="298" x="1" y="1" rx="7" fill="#fffaf0" stroke="#151b20" stroke-width="2.2"/>
+            <rect width="536" height="296" x="2" y="2" rx="6" fill="url(#cadGridScalar)"/>
 
             <!-- Top Title Bar -->
-            <rect x="15" y="15" width="930" height="34" rx="8" fill="#e7f4c8" stroke="#151b20" stroke-width="2"/>
-            <circle cx="35" cy="32" r="5" fill="#151b20"/>
-            <text x="480" y="36.5" font-size="11.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle" letter-spacing="1">
-              SCORE EDA WORKBENCH &#8226; UNIVERSAL BASELINE SCALAR RISC-V (RV32I/E) ARCHITECTURAL FABRIC
+            <rect x="7" y="6" width="526" height="22" rx="4" fill="#f6f0dc" stroke="#151b20" stroke-width="1.6"/>
+            <circle cx="17" cy="17" r="3.5" fill="#151b20"/>
+            <text x="28" y="20.5" font-size="10.8" font-weight="900" fill="#151b20" letter-spacing="0.6">
+              SCORE EDA WORKBENCH &#8226; UNIVERSAL BASELINE SCALAR RISC-V FABRIC
             </text>
+            <rect x="450" y="9.5" width="76" height="15" rx="2.5" fill="#ffffff" stroke="#151b20" stroke-width="1"/>
+            <text x="488" y="20.2" text-anchor="middle" font-size="8.2" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">RV32I / RV32E</text>
 
-            <!-- 1. Block 01: Instruction Fetch Subsystem (Left Top) -->
-            <g id="svgFetchBlock">
-              <rect x="35" y="65" width="270" height="150" rx="8" fill="#c9f3f4" stroke="#151b20" stroke-width="2"/>
-              <text x="170" y="88" font-size="11" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">BLOCK 01: INSTRUCTION FETCH (IF)</text>
-              <text x="170" y="103" font-size="9" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">PC Sequencing &amp; I-Cache Subsystem</text>
+            <!-- Inter-Column Bus Connectors -->
+            <line x1="263" y1="70" x2="277" y2="70" stroke="#151b20" stroke-width="2" marker-end="url(#arrowRight)"/>
+            <rect x="263.5" y="59" width="13" height="9" rx="1.5" fill="#ffffff" stroke="#151b20" stroke-width="0.7"/>
+            <text x="270" y="66" text-anchor="middle" font-size="6.0" font-weight="900" fill="#151b20">32b</text>
 
-              <rect x="50" y="115" width="115" height="42" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="107" y="132" font-size="9" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Next PC Mux</text>
-              <text x="107" y="146" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">[0]+4 [1]mtvec [2]BR</text>
+            <line x1="263" y1="150" x2="277" y2="150" stroke="#151b20" stroke-width="2" marker-end="url(#arrowRight)"/>
+            <rect x="263.5" y="139" width="13" height="9" rx="1.5" fill="#ffffff" stroke="#151b20" stroke-width="0.7"/>
+            <text x="270" y="146" text-anchor="middle" font-size="5.6" font-weight="900" fill="#151b20">R1/R2</text>
 
-              <rect x="175" y="115" width="115" height="42" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="232" y="132" font-size="9" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">PC Register</text>
-              <text x="232" y="146" font-size="8" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">32-Bit Synchronous</text>
+            <!-- Column 1 (Left, x=7, w=256) -->
+            <!-- 1. Block 01: IF -->
+            <g id="svgFetchBlock" transform="translate(7, 32)">
+              <rect x="0" y="0" width="256" height="76" rx="5" fill="#c9f3f4" stroke="#151b20" stroke-width="1.6"/>
+              <text x="8" y="13.5" font-size="10.5" font-weight="900" fill="#000000">BLOCK 01: FETCH (IF)</text>
+              <text x="8" y="24.5" font-size="8.5" font-weight="900" fill="#151b20">PC Sequencing &amp; IMEM</text>
+              <rect x="188" y="4.5" width="62" height="13" rx="2.5" fill="#ffffff" stroke="#151b20" stroke-width="0.9"/>
+              <text x="219" y="13.7" text-anchor="middle" font-size="7.2" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">FETCH 32b</text>
 
-              <rect x="50" y="165" width="240" height="36" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="170" y="180" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Instruction Memory / I-Cache (IMEM)</text>
-              <text x="170" y="193" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">32-Bit Word Fetch &#8226; Prefetch Buffer</text>
+              <rect x="5" y="28" width="246" height="43" rx="3.5" fill="#ffffff" stroke="#151b20" stroke-width="1.1"/>
+              <text x="10" y="41.0" font-size="9.2" font-weight="900" fill="#000000">Next PC Mux: <tspan font-weight="700" fill="#151b20">[0] PC+4  [1] mtvec  [2] BR/JAL</tspan></text>
+              <text x="10" y="53.5" font-size="9.0" font-weight="900" fill="#000000">PC Register: <tspan font-weight="700" fill="#151b20">32-Bit Synchronous Program Counter</tspan></text>
+              <text x="10" y="66.0" font-size="9.0" font-weight="900" fill="#000000">IMEM / I$: <tspan font-weight="700" fill="#151b20">32b Word Fetch &#8226; RVC Decompressor</tspan></text>
             </g>
 
-            <!-- 2. Block 02: Instruction Decode & ImmGen (Center Top) -->
-            <g id="svgDecodeBlock">
-              <rect x="325" y="65" width="350" height="150" rx="8" fill="#fff0b9" stroke="#151b20" stroke-width="2"/>
-              <text x="500" y="88" font-size="11" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">BLOCK 02: DECODE &amp; IMMGEN (ID)</text>
-              <text x="500" y="103" font-size="9" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Instruction Slicer, Immediate Unit &amp; Control Matrix</text>
+            <!-- 2. Block 03: RF -->
+            <g id="svgRegFileBlock" transform="translate(7, 112)">
+              <rect x="0" y="0" width="256" height="76" rx="5" fill="#e7f4c8" stroke="#151b20" stroke-width="1.6"/>
+              <text x="8" y="13.5" font-size="10.5" font-weight="900" fill="#000000">BLOCK 03: REGFILE (RF)</text>
+              <text x="8" y="24.5" font-size="8.5" font-weight="900" fill="#151b20">32x32 GPRs (x0–x31 Base)</text>
+              <rect x="188" y="4.5" width="62" height="13" rx="2.5" fill="#ffffff" stroke="#151b20" stroke-width="0.9"/>
+              <text x="219" y="13.7" text-anchor="middle" font-size="7.2" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">2R / 1W RF</text>
 
-              <rect x="340" y="115" width="95" height="42" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="387" y="132" font-size="9" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Opcode Slicer</text>
-              <text x="387" y="146" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Funct3 / Funct7</text>
-
-              <rect x="445" y="115" width="110" height="42" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="500" y="132" font-size="9" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Sign-Ext ImmGen</text>
-              <text x="500" y="146" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">I, S, B, U, J Types</text>
-
-              <rect x="565" y="115" width="95" height="42" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="612" y="132" font-size="9" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Hazard Unit</text>
-              <text x="612" y="146" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">RAW / Load Stall</text>
-
-              <rect x="340" y="165" width="320" height="36" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="500" y="180" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Main Hardware Control Matrix Generator</text>
-              <text x="500" y="193" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">alu_op &#8226; pc_sel &#8226; mem_we &#8226; wb_sel &#8226; reg_we</text>
+              <rect x="5" y="28" width="246" height="43" rx="3.5" fill="#ffffff" stroke="#151b20" stroke-width="1.1"/>
+              <text x="10" y="41.0" font-size="9.2" font-weight="900" fill="#000000">Dual Read Ports: <tspan font-weight="700" fill="#151b20">rs1_data &amp; rs2_data Output</tspan></text>
+              <text x="10" y="53.5" font-size="9.0" font-weight="900" fill="#000000">Synchronous Port W: <tspan font-weight="700" fill="#151b20">rd_data Commit Logic</tspan></text>
+              <text x="10" y="66.0" font-size="9.0" font-weight="900" fill="#000000">Bypass Mux: <tspan font-weight="700" fill="#151b20">Operand Forwarding &amp; RAW Network</tspan></text>
             </g>
 
-            <!-- 3. Block 06: Privileged Control & CSR (Right Top) -->
-            <g id="svgCsrBlock">
-              <rect x="695" y="65" width="230" height="150" rx="8" fill="#e2dfff" stroke="#151b20" stroke-width="2"/>
-              <text x="810" y="88" font-size="11" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">BLOCK 06: PRIVILEGED CSR</text>
-              <text x="810" y="103" font-size="9" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Machine Status &amp; Trap Controller</text>
+            <!-- 3. Block 05: LSU -->
+            <g id="svgLsuBlock" transform="translate(7, 192)">
+              <rect x="0" y="0" width="256" height="76" rx="5" fill="#ffd8ce" stroke="#151b20" stroke-width="1.6"/>
+              <text x="8" y="13.5" font-size="10.5" font-weight="900" fill="#000000">BLOCK 05: LSU &amp; MEM</text>
+              <text x="8" y="24.5" font-size="8.5" font-weight="900" fill="#151b20">DMEM Access &amp; Bus Bridge</text>
+              <rect x="188" y="4.5" width="62" height="13" rx="2.5" fill="#ffffff" stroke="#151b20" stroke-width="0.9"/>
+              <text x="219" y="13.7" text-anchor="middle" font-size="7.2" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">OBI / AXI4</text>
 
-              <rect x="710" y="115" width="200" height="42" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="810" y="132" font-size="9" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">mtvec Base Trap Vector</text>
-              <text x="810" y="146" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">mstatus &#8226; mepc &#8226; mcause &#8226; mie</text>
-
-              <rect x="710" y="165" width="200" height="36" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="810" y="180" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Interrupt FSM &amp; Priority Logic</text>
-              <text x="810" y="193" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">External Hardware IRQ Lines &#9664;</text>
+              <rect x="5" y="28" width="246" height="43" rx="3.5" fill="#ffffff" stroke="#151b20" stroke-width="1.1"/>
+              <text x="10" y="41.0" font-size="9.2" font-weight="900" fill="#000000">Byte Alignment: <tspan font-weight="700" fill="#151b20">Sign-Ext (LW, LH, LB, SW, SB)</tspan></text>
+              <text x="10" y="53.5" font-size="9.0" font-weight="900" fill="#000000">PMP Unit: <tspan font-weight="700" fill="#151b20">Physical Memory Protection Check</tspan></text>
+              <text x="10" y="66.0" font-size="9.0" font-weight="900" fill="#000000">Master Bus Bridge: <tspan font-weight="700" fill="#151b20">OBI / AHB-Lite / AXI4-Lite</tspan></text>
             </g>
 
-            <!-- Central Vertical Connectors (Top to Highway) -->
-            <line x1="170" y1="215" x2="170" y2="250" stroke="#151b20" stroke-width="2.5"/>
-            <polygon points="166,248 174,248 170,255" fill="#151b20"/>
+            <!-- Column 2 (Right, x=277, w=256) -->
+            <!-- 4. Block 02: ID -->
+            <g id="svgDecodeBlock" transform="translate(277, 32)">
+              <rect x="0" y="0" width="256" height="76" rx="5" fill="#fff0b9" stroke="#151b20" stroke-width="1.6"/>
+              <text x="8" y="13.5" font-size="10.5" font-weight="900" fill="#000000">BLOCK 02: DECODE (ID)</text>
+              <text x="8" y="24.5" font-size="8.5" font-weight="900" fill="#151b20">ImmGen &amp; Control Matrix</text>
+              <rect x="188" y="4.5" width="62" height="13" rx="2.5" fill="#ffffff" stroke="#151b20" stroke-width="0.9"/>
+              <text x="219" y="13.7" text-anchor="middle" font-size="7.2" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">DECODER</text>
 
-            <line x1="500" y1="215" x2="500" y2="250" stroke="#151b20" stroke-width="2.5"/>
-            <polygon points="496,248 504,248 500,255" fill="#151b20"/>
+              <rect x="5" y="28" width="246" height="43" rx="3.5" fill="#ffffff" stroke="#151b20" stroke-width="1.1"/>
+              <text x="10" y="41.0" font-size="9.2" font-weight="900" fill="#000000">Opcode Slicer: <tspan font-weight="700" fill="#151b20">Funct3 / Funct7 RISC-V Decoder</tspan></text>
+              <text x="10" y="53.5" font-size="9.0" font-weight="900" fill="#000000">Sign-Ext ImmGen: <tspan font-weight="700" fill="#151b20">I, S, B, U, J Immediates</tspan></text>
+              <text x="10" y="66.0" font-size="9.0" font-weight="900" fill="#000000">Control Matrix: <tspan font-weight="700" fill="#151b20">RAW Hazard &amp; Load-Stall Logic</tspan></text>
+            </g>
 
-            <line x1="810" y1="215" x2="810" y2="250" stroke="#151b20" stroke-width="2.5"/>
-            <polygon points="806,248 814,248 810,255" fill="#151b20"/>
+            <!-- 5. Block 04: ALU -->
+            <g id="svgAluBlock" transform="translate(277, 112)">
+              <rect x="0" y="0" width="256" height="76" rx="5" fill="#c9f3f4" stroke="#151b20" stroke-width="1.6"/>
+              <text x="8" y="13.5" font-size="10.5" font-weight="900" fill="#000000">BLOCK 04: ALU &amp; EX</text>
+              <text x="8" y="24.5" font-size="8.5" font-weight="900" fill="#151b20">Datapath &amp; Branch Flags</text>
+              <rect x="188" y="4.5" width="62" height="13" rx="2.5" fill="#ffffff" stroke="#151b20" stroke-width="0.9"/>
+              <text x="219" y="13.7" text-anchor="middle" font-size="7.2" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">32b CLA/ALU</text>
 
-            <!-- 4. Central Datapath & Pipeline Interconnect Highway -->
+              <rect x="5" y="28" width="246" height="43" rx="3.5" fill="#ffffff" stroke="#151b20" stroke-width="1.1"/>
+              <text x="10" y="41.0" font-size="9.2" font-weight="900" fill="#000000">32b CLA Adder: <tspan font-weight="700" fill="#151b20">ADD &#8226; SUB &#8226; Address Generation</tspan></text>
+              <text x="10" y="53.5" font-size="9.0" font-weight="900" fill="#000000">Barrel Shifter: <tspan font-weight="700" fill="#151b20">SLL, SRL, SRA Shift Engine</tspan></text>
+              <text x="10" y="66.0" font-size="9.0" font-weight="900" fill="#000000">Bitwise &amp; Flags: <tspan font-weight="700" fill="#151b20">AND/OR/XOR &#8226; SLT/SLTU Flags</tspan></text>
+            </g>
+
+            <!-- 6. Block 06: CSR -->
+            <g id="svgCsrBlock" transform="translate(277, 192)">
+              <rect x="0" y="0" width="256" height="76" rx="5" fill="#e2dfff" stroke="#151b20" stroke-width="1.6"/>
+              <text x="8" y="13.5" font-size="10.5" font-weight="900" fill="#000000">BLOCK 06: CSR &amp; TRAP</text>
+              <text x="8" y="24.5" font-size="8.5" font-weight="900" fill="#151b20">Machine Status &amp; IRQ Unit</text>
+              <rect x="188" y="4.5" width="62" height="13" rx="2.5" fill="#ffffff" stroke="#151b20" stroke-width="0.9"/>
+              <text x="219" y="13.7" text-anchor="middle" font-size="7.2" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)">M-MODE CSR</text>
+
+              <rect x="5" y="28" width="246" height="43" rx="3.5" fill="#ffffff" stroke="#151b20" stroke-width="1.1"/>
+              <text x="10" y="41.0" font-size="9.2" font-weight="900" fill="#000000">CSR Bank: <tspan font-weight="700" fill="#151b20">mstatus, mie, mtvec, mepc, mcause</tspan></text>
+              <text x="10" y="53.5" font-size="9.0" font-weight="900" fill="#000000">Trap FSM: <tspan font-weight="700" fill="#151b20">Exception Handler &amp; Vector Redirect</tspan></text>
+              <text x="10" y="66.0" font-size="9.0" font-weight="900" fill="#000000">IRQ Controller: <tspan font-weight="700" fill="#151b20">Timer, Software &amp; External IRQ</tspan></text>
+            </g>
+
+            <!-- Down Connectors (LSU and CSR to Highway) -->
+            <line x1="135" y1="268" x2="135" y2="271" stroke="#151b20" stroke-width="2" marker-end="url(#arrowDown)"/>
+            <line x1="405" y1="268" x2="405" y2="271" stroke="#151b20" stroke-width="2" marker-end="url(#arrowDown)"/>
+
+            <!-- Highway Bar -->
             <g id="svgPipelineHighway">
-              <rect x="35" y="255" width="890" height="60" rx="8" fill="#ffd8ce" stroke="#151b20" stroke-width="2.5"/>
-              <circle cx="55" cy="285" r="4.5" fill="#151b20"/>
-              <text x="480" y="280" font-size="11.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">
-                CORE DATAPATH &amp; CONTROL INTERCONNECT HIGHWAY (32-BIT PIPELINE FABRIC)
+              <rect x="7" y="271" width="526" height="24" rx="4" fill="#f6f0dc" stroke="#151b20" stroke-width="1.6"/>
+              <circle cx="17" cy="283" r="3.5" fill="#151b20"/>
+              <text x="28" y="282.0" font-size="9.6" font-weight="900" fill="#151b20" letter-spacing="0.4">
+                32-BIT PIPELINE DATAPATH &amp; CONTROL INTERCONNECT HIGHWAY
               </text>
-              <text x="480" y="299" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">
-                Next PC Redirection &#8226; Operand Forwarding &#8226; RAW Bypass Mux &#8226; Synchronous Commit Writeback Bus
+              <text x="28" y="291.5" font-size="8.2" font-weight="900" fill="#334155">
+                Operand Forwarding Bypass &#8226; Synchronous Commit Writeback &#8226; Interrupt / Trap Redirection Bus
               </text>
-            </g>
-
-            <!-- Down Connectors (Highway to Bottom Row) -->
-            <line x1="190" y1="315" x2="190" y2="350" stroke="#151b20" stroke-width="2.5"/>
-            <polygon points="186,348 194,348 190,355" fill="#151b20"/>
-
-            <line x1="490" y1="315" x2="490" y2="350" stroke="#151b20" stroke-width="2.5"/>
-            <polygon points="486,348 494,348 490,355" fill="#151b20"/>
-
-            <line x1="780" y1="315" x2="780" y2="350" stroke="#151b20" stroke-width="2.5"/>
-            <polygon points="776,348 784,348 780,355" fill="#151b20"/>
-
-            <!-- 5. Block 03: Register File (Left Bottom) -->
-            <g id="svgRegFileBlock">
-              <rect x="35" y="355" width="310" height="135" rx="8" fill="#e7f4c8" stroke="#151b20" stroke-width="2"/>
-              <text x="190" y="378" font-size="11" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">BLOCK 03: REGISTER FILE (RF)</text>
-              <text x="190" y="393" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">32x32-Bit GPRs (x0–x31) &#8226; Dual-Read / Single-Write</text>
-
-              <rect x="50" y="405" width="280" height="34" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="190" y="420" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Dual Combinational Read Ports (R1 &amp; R2)</text>
-              <text x="190" y="432" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Port R1: rs1_data &#8226; Port R2: rs2_data</text>
-
-              <rect x="50" y="445" width="280" height="32" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="190" y="465" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Port W Synchronous Commit &#8226; RAW Bypass Mux</text>
-            </g>
-
-            <!-- 6. Block 04: ALU & Comparator Subsystem (Center Bottom) -->
-            <g id="svgAluBlock">
-              <rect x="365" y="355" width="250" height="135" rx="8" fill="#c9f3f4" stroke="#151b20" stroke-width="2"/>
-              <text x="490" y="378" font-size="11" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">BLOCK 04: ALU &amp; COMPARATOR</text>
-              <text x="490" y="393" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Arithmetic, Logic, Shifter &amp; Branch Flags</text>
-
-              <rect x="380" y="405" width="220" height="34" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="490" y="420" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">32-Bit Carry-Lookahead Adder (CLA)</text>
-              <text x="490" y="432" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">ADD &#8226; SUB &#8226; SLL &#8226; SRL &#8226; SRA Shifter</text>
-
-              <rect x="380" y="445" width="220" height="32" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="490" y="465" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">AND/OR/XOR &#8226; SLT/SLTU Branch Flags</text>
-            </g>
-
-            <!-- 7. Block 05: Load/Store Unit & System Bus (Right Bottom) -->
-            <g id="svgLsuBlock">
-              <rect x="635" y="355" width="290" height="135" rx="8" fill="#ffd8ce" stroke="#151b20" stroke-width="2"/>
-              <text x="780" y="378" font-size="11" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">BLOCK 05: LSU &amp; DMEM BUS</text>
-              <text x="780" y="393" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Data Memory Access, PMP &amp; Bus Bridge</text>
-
-              <rect x="650" y="405" width="260" height="34" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="780" y="420" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Byte-Lane Alignment &amp; Sign-Extension</text>
-              <text x="780" y="432" font-size="7.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">Load / Store Data Alignment (lw, lb, sw, sb)</text>
-
-              <rect x="650" y="445" width="260" height="32" rx="4" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>
-              <text x="780" y="465" font-size="8.5" font-weight="900" fill="#000000" font-family="var(--md-code-font, monospace)" text-anchor="middle">PMP Protection &#8226; AHB / AXI / OBI Bus</text>
             </g>
           </svg>
         </div>
@@ -5222,9 +5337,9 @@ const bespokeDossiers = [
   <text x="932" y="281.5" text-anchor="end" font-size="11" font-weight="800" fill="#151b20" font-family="monospace">42.0k</text>
   <text x="24" y="309.0" font-size="11.2" font-weight="800" fill="#151b20" font-family="sans-serif">#9 VeeR EH2 (SMT)</text>
   <rect x="216" y="296.0" width="306.0" height="11.5" fill="#d97706" rx="2"/>
-  <rect x="216" y="308.5" width="248.7" height="7.5" fill="#475569" rx="1.5"/>
+  <rect x="216" y="308.5" width="387.6" height="7.5" fill="#475569" rx="1.5"/>
   <text x="742" y="309.0" text-anchor="end" font-size="11" font-weight="900" fill="#d97706" font-family="monospace">2.28</text>
-  <text x="808" y="309.0" text-anchor="end" font-size="11" font-weight="700" fill="#334155" font-family="monospace">1.85</text>
+  <text x="808" y="309.0" text-anchor="end" font-size="11" font-weight="700" fill="#334155" font-family="monospace">2.89</text>
   <text x="866" y="309.0" text-anchor="end" font-size="11" font-weight="700" fill="#151b20" font-family="monospace">2.00</text>
   <text x="932" y="309.0" text-anchor="end" font-size="11" font-weight="800" fill="#151b20" font-family="monospace">88.0k</text>
   <rect x="16" y="319.5" width="928" height="27.5" fill="#f8fafc"/>
@@ -5266,11 +5381,10 @@ const bespokeDossiers = [
   <text x="866" y="446.5" text-anchor="end" font-size="11" font-weight="700" fill="#151b20" font-family="monospace">1.45</text>
   <text x="932" y="446.5" text-anchor="end" font-size="11" font-weight="800" fill="#151b20" font-family="monospace">28.5k</text>
   <text x="24" y="474.0" font-size="11.2" font-weight="800" fill="#151b20" font-family="sans-serif">#15 FemtoRV32 (Quark)</text>
-  <rect x="216" y="461.0" width="107.4" height="11.5" fill="#e11d48" rx="2"/>
-  <rect x="216" y="473.5" width="37.3" height="7.5" fill="#475569" rx="1.5"/>
-  <text x="742" y="474.0" text-anchor="end" font-size="11" font-weight="900" fill="#e11d48" font-family="monospace">0.80</text>
-  <text x="808" y="474.0" text-anchor="end" font-size="11" font-weight="700" fill="#334155" font-family="monospace">0.28</text>
-  <text x="866" y="474.0" text-anchor="end" font-size="11" font-weight="700" fill="#151b20" font-family="monospace">7.74</text>
+  <rect x="216" y="473.5" width="71.3" height="7.5" fill="#475569" rx="1.5"/>
+  <text x="742" y="474.0" text-anchor="end" font-size="11" font-weight="900" fill="#64748b" font-family="monospace">N/A</text>
+  <text x="808" y="474.0" text-anchor="end" font-size="11" font-weight="700" fill="#334155" font-family="monospace">0.53</text>
+  <text x="866" y="474.0" text-anchor="end" font-size="11" font-weight="700" fill="#151b20" font-family="monospace">2.00</text>
   <text x="932" y="474.0" text-anchor="end" font-size="11" font-weight="800" fill="#151b20" font-family="monospace">5.5k</text>
   <rect x="16" y="484.5" width="928" height="27.5" fill="#f8fafc"/>
   <text x="24" y="501.5" font-size="11.2" font-weight="800" fill="#151b20" font-family="sans-serif">#16 DarkRISCV (Async)</text>
@@ -5368,12 +5482,9 @@ const bespokeDossiers = [
   <circle cx="115.6" cy="440.8" r="7.2" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.3"/>
   <circle cx="115.6" cy="440.8" r="2.5" fill="#e11d48"/>
   <text x="104.0" y="411.0" text-anchor="start" font-size="10.8" font-weight="900" fill="#151b20" font-family="sans-serif">SERV (2.1k)</text>
-  <line x1="312.7" y1="360.3" x2="300.0" y2="343.0" stroke="#e11d48" stroke-width="1.1" opacity="0.75"/>
-  <circle cx="312.7" cy="360.3" r="7.2" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.3"/>
-  <circle cx="312.7" cy="360.3" r="2.5" fill="#e11d48"/>
-  <text x="297.0" y="340.0" text-anchor="end" font-size="10.8" font-weight="900" fill="#151b20" font-family="sans-serif">FemtoRV32 (5.5k)</text>
   <line x1="394.4" y1="376.6" x2="404.4" y2="393.6" stroke="#e11d48" stroke-width="1.1" opacity="0.75"/>
-  <circle cx="394.4" cy="376.6" r="5.8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.3"/>
+  <circle cx="394.4" cy="376.6" r="7.2" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.3"/>
+  <circle cx="394.4" cy="376.6" r="2.5" fill="#e11d48"/>
   <text x="404.4" y="396.6" text-anchor="start" font-size="10.8" font-weight="900" fill="#151b20" font-family="sans-serif">DarkRISCV (8.2k)</text>
   <line x1="424.6" y1="350.1" x2="440.0" y2="362.0" stroke="#e11d48" stroke-width="1.1" opacity="0.75"/>
   <circle cx="424.6" cy="350.1" r="7.2" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.3"/>
@@ -5417,20 +5528,19 @@ const bespokeDossiers = [
   <line x1="880.3" y1="205.5" x2="886.0" y2="220.5" stroke="#d97706" stroke-width="1.1" opacity="0.75"/>
   <circle cx="880.3" cy="205.5" r="5.8" fill="#fef3c7" stroke="#d97706" stroke-width="2.3"/>
   <text x="920.0" y="232.0" text-anchor="end" font-size="10.8" font-weight="900" fill="#151b20" font-family="sans-serif">VeeR EH2 SMT (88.0k)</text>
-  <rect x="16" y="492" width="928" height="58" fill="#f6f0dc" stroke="#151b20" stroke-width="1.5" rx="6"/>
-  <circle cx="32" cy="511" r="5.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
-  <text x="43" y="515" font-size="10.1" font-weight="800" fill="#151b20" font-family="sans-serif">Coral: Arch 1 Bit-Serial/Multi-Cycle</text>
-  <circle cx="278" cy="511" r="5.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-  <text x="289" y="515" font-size="10.1" font-weight="800" fill="#151b20" font-family="sans-serif">Cyan: Arch 2 2-Stage Harvard</text>
-  <circle cx="490" cy="511" r="5.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
-  <text x="501" y="515" font-size="10.1" font-weight="800" fill="#151b20" font-family="sans-serif">Lilac: Arch 3 3–5 Stage Pipelined</text>
-  <circle cx="728" cy="511" r="5.5" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-  <text x="739" y="515" font-size="10.1" font-weight="800" fill="#151b20" font-family="sans-serif">Amber: Arch 4 Dual-Issue/SMT</text>
-  <text x="480.0" y="537" text-anchor="middle" font-size="9.8" font-weight="700" fill="#334155" font-family="monospace">All 17 points: SCORE cycle-accurate RTL simulation (Verilator/CXXRTL/Icarus/GHDL, GCC -O3) • Area normalized to NAND2 kGE</text>
+  <rect x="16" y="494" width="928" height="56" fill="#f6f0dc" stroke="#151b20" stroke-width="1.8" rx="6"/>
+  <circle cx="76" cy="513" r="6.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.2"/>
+  <text x="90" y="518" font-size="16.0" font-weight="900" fill="#151b20" font-family="sans-serif">Coral: Arch 1 Bit-Serial / Multi-Cycle</text>
+  <circle cx="536" cy="513" r="6.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+  <text x="550" y="518" font-size="16.0" font-weight="900" fill="#151b20" font-family="sans-serif">Cyan: Arch 2 2-Stage Harvard</text>
+  <circle cx="76" cy="537" r="6.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.2"/>
+  <text x="90" y="542" font-size="16.0" font-weight="900" fill="#151b20" font-family="sans-serif">Lilac: Arch 3 3–5 Stage Pipelined</text>
+  <circle cx="536" cy="537" r="6.5" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+  <text x="550" y="542" font-size="16.0" font-weight="900" fill="#151b20" font-family="sans-serif">Amber: Arch 4 Dual-Issue / SMT</text>
 </svg>
         </div>
         <p class="schematic-caption">
-          <strong>Figure 5.2:</strong> Log-area silicon trade-off landscape mapping computational efficiency (CoreMark/MHz) against normalized silicon area (NAND2 kGE) across all 17 empirically profiled scalar cores. The dashed teal Pareto frontier bounds six Pareto-optimal designs: SERV (2.1 kGE), FemtoRV32 (5.5 kGE), PicoRV32 (9.5 kGE), Ibex Small (18.5 kGE, 2.46 CoreMark/MHz), Ibex OpenTitan (26.5 kGE, 3.12), and Ibex Dyn-BP (28.0 kGE, 3.23). CVA5 (Taiga) breaks past the single-issue CPI barrier (0.87 CPI), while dual-issue VeeR EL2 achieves 1.03 CPI.
+          <strong>Figure 5.2:</strong> Log-area silicon trade-off landscape mapping computational efficiency (CoreMark/MHz) against normalized silicon area (NAND2 kGE) across all 16 CoreMark-profiled scalar cores (FemtoRV32 is Dhrystone-only at 0.53 DMIPS/MHz). The dashed teal Pareto frontier bounds six RTL-measured Pareto-optimal designs: SERV (2.1 kGE), DarkRISCV (8.2 kGE), PicoRV32 (9.5 kGE), Ibex Small (18.5 kGE, 2.46 CoreMark/MHz), Ibex OpenTitan (26.5 kGE, 3.12), and Ibex Dyn-BP (28.0 kGE, 3.23). CVA5 (Taiga) breaks past the single-issue CPI barrier (0.87 CPI), while dual-issue VeeR EL2 achieves 1.03 CPI.
         </p>
       </div>
 
