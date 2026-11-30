@@ -5395,9 +5395,9 @@ const bespokeDossiers = [
   <text x="866" y="501.5" text-anchor="end" font-size="11" font-weight="700" fill="#151b20" font-family="monospace">1.64</text>
   <text x="932" y="501.5" text-anchor="end" font-size="11" font-weight="800" fill="#151b20" font-family="monospace">8.2k</text>
   <text x="24" y="529.0" font-size="11.2" font-weight="800" fill="#151b20" font-family="sans-serif">#17 SERV (1-Bit)*</text>
-  <rect x="216" y="516.0" width="4.2" height="11.5" fill="#e11d48" rx="2"/>
+  <rect x="216" y="516.0" width="3.2" height="11.5" fill="#e11d48" rx="2"/>
   <rect x="216" y="528.5" width="10.7" height="7.5" fill="#475569" rx="1.5"/>
-  <text x="742" y="529.0" text-anchor="end" font-size="11" font-weight="900" fill="#e11d48" font-family="monospace">0.03</text>
+  <text x="742" y="529.0" text-anchor="end" font-size="11" font-weight="900" fill="#e11d48" font-family="monospace">0.024</text>
   <text x="808" y="529.0" text-anchor="end" font-size="11" font-weight="700" fill="#334155" font-family="monospace">0.08</text>
   <text x="866" y="529.0" text-anchor="end" font-size="11" font-weight="700" fill="#151b20" font-family="monospace">32.0</text>
   <text x="932" y="529.0" text-anchor="end" font-size="11" font-weight="800" fill="#151b20" font-family="monospace">2.1k</text>
@@ -5412,7 +5412,7 @@ const bespokeDossiers = [
   <text x="594" y="576" font-size="10.2" font-weight="800" fill="#151b20" font-family="sans-serif">Amber: Dual-Issue/SMT</text>
   <rect x="750" y="566" width="11" height="11" fill="#475569" rx="2"/>
   <text x="766" y="576" font-size="10.2" font-weight="800" fill="#151b20" font-family="sans-serif">Ink: Dhrystone DMIPS/MHz</text>
-  <text x="480.0" y="598" text-anchor="middle" font-size="9.8" font-weight="700" fill="#334155" font-family="monospace">Uniform GCC 13.2 (-O3 -funroll-loops) • Verilator/CXXRTL/Icarus/GHDL • *SERV bit-serial raw 0.031 CM/MHz (0.97 scaled 32×)</text>
+  <text x="480.0" y="598" text-anchor="middle" font-size="9.8" font-weight="700" fill="#334155" font-family="monospace">Uniform GCC 13.2 (-O3 -funroll-loops) • Verilator/CXXRTL/Icarus/GHDL • *SERV bit-serial 0.024 CM/MHz (42.34M ticks, softmath RV32I)</text>
 </svg>
         </div>
         <p class="schematic-caption">
@@ -5729,7 +5729,7 @@ const bespokeDossiers = [
       </table>
     </div>
     <p class="table-footnote">
-      *Note on SERV: Raw execution requires 32 clock cycles per instruction (0.03 CoreMark/MHz raw IPC); scaled timer ratio on servant SoC maps to 0.9696. RV12 and RISC-V VHDL pass SCORE lint/structural checksuites; full simulation requires commercial EDA testbench.
+      *Note on SERV: Bit-serial RV32I execution requires ~32 clock cycles per bit-sliced step (0.02362 CoreMark/MHz over 42,337,096 ticks on standard 2K CoreMark with pure RV32I softmath, 104&times; below Ibex small). RV12 and RISC-V VHDL pass SCORE lint/structural checksuites; full simulation requires commercial EDA testbench.
     </p>
 
     <!-- LaTeX Code Box -->
@@ -5756,7 +5756,7 @@ SCR1 &amp; 3-Stage Pipeline &amp; RV32IMC &amp; 2.65 &amp; 1.32 &amp; 1.48 &amp;
 NEORV32 &amp; 2-Stage Multi-Cycle &amp; RV32IMC &amp; 2.45 &amp; 1.25 &amp; 1.55 &amp; 21.0 &amp; 200 &amp; Wishbone \\
 DarkRISCV &amp; 2-Stage Minimal &amp; RV32E &amp; 1.20 &amp; 0.65 &amp; 2.20 &amp; 11.5 &amp; 250 &amp; Native \\
 PicoRV32 &amp; Multi-Cycle FSM &amp; RV32IMC &amp; 0.90 &amp; 0.41 &amp; 3.85 &amp; 9.5 &amp; 250 &amp; Native/AXI \\
-SERV &amp; 1-bit Bit-Serial &amp; RV32I &amp; 0.97* &amp; 0.15 &amp; 32.0 &amp; 2.1 &amp; 300 &amp; Wishbone \\
+SERV &amp; 1-bit Bit-Serial &amp; RV32I &amp; 0.024 &amp; 0.08 &amp; 32.0 &amp; 2.1 &amp; 300 &amp; Wishbone \\
 \bottomrule
 \end&#123;tabular&#125;
 \end&#123;table&#125;</code></pre>
